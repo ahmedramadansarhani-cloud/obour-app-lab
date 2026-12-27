@@ -223,7 +223,7 @@ let LO=null;
 function lazyObserve(){
   if(!('IntersectionObserver' in window)){ document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.getAttribute('data-src');}); return; }
   if(LO) LO.disconnect();
-  LO=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting){ const i=e.target; i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); LO.unobserve(i);} });},{rootMargin:'250px'});
+  LO=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting){ const i=e.target; i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); LO.unobserve(i);} });},{rootMargin:'0px'});
   document.querySelectorAll('img[data-src]').forEach(i=>LO.observe(i));
 }
 function route(){
