@@ -39,7 +39,7 @@ function rateHTML(p){
 }
 function pcard(p){
   return '<a class="pcard" href="#" data-place="'+esc(p.id)+'">'
-   +'<div class="ph"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy">'
+   +'<div class="ph"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
    +(isNew(p)?'<span class="pill new">جديد</span>':'')
    +(p.r?'<span class="pill">★ '+esc(p.r)+'</span>':'')+'</div>'
    +'<div class="pc"><h3>'+esc(p.n)+'</h3>'
@@ -49,7 +49,7 @@ function pcard(p){
 }
 function prow(p){
   return '<a class="prow" href="#" data-place="'+esc(p.id)+'">'
-   +'<div class="thumb"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy"></div>'
+   +'<div class="thumb"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'"></div>'
    +'<div class="body"><h3>'+esc(p.n)+'</h3>'
    +'<div class="meta">'+esc(LABEL[p.c])+' · '+esc(p.a)+'</div>'
    +'<div class="foot">'+rateHTML(p)+((p.d>0)?'<span style="color:var(--ink3)">'+dist(p.d)+'</span>':'')+'</div></div>'
@@ -216,7 +216,15 @@ function render(){
       +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+x[2]+'"/></svg>'
       +'<span>'+x[1]+'</span></button>';
   }).join('');
+  lazyObserve();
   window.scrollTo(0,0);
+}
+let LO=null;
+function lazyObserve(){
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.getAttribute('data-src');}); return; }
+  if(LO) LO.disconnect();
+  LO=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting){ const i=e.target; i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); LO.unobserve(i);} });},{rootMargin:'250px'});
+  document.querySelectorAll('img[data-src]').forEach(i=>LO.observe(i));
 }
 function route(){
   const h=location.hash||'#/';
