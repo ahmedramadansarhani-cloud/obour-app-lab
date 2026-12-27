@@ -24,6 +24,9 @@ const WA='https://wa.me/201149649698';
 const $=(s,r)=>(r||document).querySelector(s);
 const saved=new Set(JSON.parse(localStorage.getItem('ob_saved')||'[]'));
 const state={area:'',view:'home',cat:null,q:'',sort:'near'};
+let sheetBase=null, skipHashTo=null;
+function placeHash(id){return '#/p/'+encodeURIComponent(id);}
+function baseURL(){return location.pathname+location.search;}
 const storeSaved=()=>localStorage.setItem('ob_saved',JSON.stringify([...saved]));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
@@ -141,7 +144,7 @@ function rateHTML(p){
   return '<span class="star">★</span> <b style="color:var(--ink)">'+esc(p.r)+'</b>'+(p.rv?' <span style="color:var(--ink3)">('+esc(p.rv)+')</span>':'');
 }
 function pcard(p){
-  return '<a class="pcard" href="#" data-place="'+esc(p.id)+'">'
+  return '<a class="pcard" href="'+placeHash(p.id)+'" data-place="'+esc(p.id)+'">'
    +'<div class="ph"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
    +(isNew(p)?'<span class="pill new">جديد</span>':'')
    +(p.r?'<span class="pill">★ '+esc(p.r)+'</span>':'')+'</div>'
@@ -151,7 +154,7 @@ function pcard(p){
    +'</div></a>';
 }
 function prow(p){
-  return '<a class="prow" href="#" data-place="'+esc(p.id)+'">'
+  return '<a class="prow" href="'+placeHash(p.id)+'" data-place="'+esc(p.id)+'">'
    +'<div class="thumb"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'"></div>'
    +'<div class="body"><h3>'+esc(p.n)+'</h3>'
    +'<div class="meta">'+esc(LABEL[p.c])+' · '+esc(p.a)+'</div>'
@@ -272,8 +275,8 @@ function viewSaved(){
   if(!list.length) return h+'<div class="empty-box" style="margin-top:14px"><h3>لسه مفيش حاجة محفوظة</h3><p>دوس على القلب في أي مكان وهتلاقيه هنا.</p><a class="btn" href="#/">شوف الأماكن</a></div>';
   return h+'<div class="plist" style="margin-top:14px">'+list.map(prow).join('')+'</div>';
 }
-function openSheet(id){
-  const p=P.find(x=>x.id===id); if(!p) return;
+function openSheet(id,opts){
+  const p=P.find(x=>x.id===id); if(!p) return false;
   const wa=waLink(p), ph=phone(p), on=saved.has(p.id);
   const panel=$('#panel');
   panel.innerHTML='<div class="grab"></div>'
@@ -292,8 +295,20 @@ function openSheet(id){
    +'</div></div>';
   $('#sheet').classList.add('open');
   document.body.style.overflow='hidden';
+  if(!(opts&&opts.silent)){
+    if(sheetBase===null){ sheetBase=location.hash||''; try{history.pushState({obSheet:id},'',placeHash(id));}catch(e){} }
+    else { try{history.replaceState({obSheet:id},'',placeHash(id));}catch(e){} }
+  }
+  return true;
 }
-function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow='';}
+function closeSheet(fromPop){
+  $('#sheet').classList.remove('open');
+  document.body.style.overflow='';
+  if(sheetBase!==null){
+    const b=sheetBase; sheetBase=null; skipHashTo=b;
+    if(!fromPop){ try{history.back();}catch(e){} }
+  }
+}
 function addSheet(){
   const panel=$('#panel');
   panel.innerHTML='<div class="grab"></div><div class="content" style="padding-top:18px">'
@@ -338,10 +353,23 @@ function lazyObserve(){
 }
 function route(){
   const h=location.hash||'#/';
+  if(h.indexOf('#/p/')===0){
+    let id=h.slice(4); try{ id=decodeURIComponent(id); }catch(e){}
+    const p=P.find(x=>x.id===id);
+    state.view='home'; state.cat=null; state.q='';
+    render();
+    if(!p){ try{history.replaceState({},'',baseURL());}catch(e){} return; }
+    if(sheetBase===null){
+      try{history.replaceState({obHome:1},'',baseURL());}catch(e){}
+      sheetBase='';
+      try{history.pushState({obSheet:id},'',placeHash(id));}catch(e){}
+    }
+    openSheet(id,{silent:true});
+    return;
+  }
   if(h.indexOf('#/c/')===0){ state.view='cat'; state.cat=h.slice(4); state.q=''; }
   else if(h.indexOf('#/saved')===0){ state.view='saved'; }
   else if(h.indexOf('#/search')===0){ state.view='search'; }
-  else if(h.indexOf('#/p/')===0){ state.view='home'; render(); openSheet(h.slice(4)); return; }
   else { state.view='home'; state.cat=null; }
   render();
 }
@@ -368,6 +396,10 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{ if(e.target.id==='sq'){ state.q=e.target.value; fillSearch(); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
-window.addEventListener('hashchange',route);
+window.addEventListener('popstate',function(){ if(sheetBase!==null) closeSheet(true); });
+window.addEventListener('hashchange',function(){
+  if(skipHashTo!==null){ const s=skipHashTo; skipHashTo=null; if((location.hash||'')===s) return; }
+  route();
+});
 route();
 })();
