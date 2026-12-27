@@ -34,6 +34,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
   background:linear-gradient(160deg,#ff6a3d,#ff4d19 55%,#e63c0c);
   box-shadow:0 4px 10px rgba(255,77,25,.32), inset 0 1px 0 rgba(255,255,255,.45);
   color:#fff;font-weight:800;font-size:19px;padding-bottom:3px}
+img.mark{object-fit:cover;background:#fff;padding:0;display:block}
 .bt{display:flex;flex-direction:column;line-height:1.15}
 .bt b{font-size:16px;font-weight:800;letter-spacing:-.3px}
 .bt i{font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:600;letter-spacing:.2px}

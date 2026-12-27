@@ -17,7 +17,7 @@ function groupOf(p){for(const a of AREAS){if(a.m.indexOf(p.a)>=0) return a.k;} r
 const AC={}; AREAS.forEach(a=>AC[a.k]=0); P.forEach(p=>{const g=groupOf(p); AC[g]=(AC[g]||0)+1;});
 const AREA_BY={}; AREAS.forEach(a=>AREA_BY[a.k]=a);
 const LABEL={}; CATS.forEach(c=>LABEL[c[0]]=c[1]);
-const ICON={market:'market',bread:'bread',pharmacy:'pharmacy',clinic:'clinic',restaurants:'grill',coffee:'coffee',veg:'veg',meat:'meat',laundry:'laundry',workshops:'tools',transport:'bus',school:'school',gym:'gym',home:'home',gov:'gov',fuel:'fuel',barber:'barber'};
+const ICON={market:'market',bread:'bread',pharmacy:'pharmacy',clinic:'clinic',restaurants:'grill',coffee:'coffee',veg:'veg',meat:'meat',laundry:'laundry',workshops:'tools',transport:'bus',school:'school',gym:'gym',home:'home',gov:'gov',fuel:'fuel',barber:'barber',gas:'fuel',tutoring:'school',electrician:'tools',plumber:'tools'};
 const WA='https://wa.me/201149649698';
 const $=(s,r)=>(r||document).querySelector(s);
 const saved=new Set(JSON.parse(localStorage.getItem('ob_saved')||'[]'));
