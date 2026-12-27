@@ -268,3 +268,20 @@ main{padding-top:14px}
 .cmpb i{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.5}
 .cmpb .go{flex:0 0 auto;color:var(--o);display:grid;place-items:center}
 .cmpb .go svg{width:19px;height:19px;stroke-width:2.2}
+
+/* ---------- أرقام التليفون في الشيت ---------- */
+.pnums{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.pnum-main{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:9px 10px;padding-inline-start:13px;box-shadow:var(--sh)}
+.pnum-main b{font-size:20px;font-weight:800;letter-spacing:.3px;direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.pnum-main .btn{margin-inline-start:auto;width:auto;flex:0 0 auto;padding:9px 15px;font-size:14px}
+.pnum-main .btn svg{width:15px;height:15px;stroke-width:2.2}
+.pnum-extra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 4px}
+.pnum-extra i{font-style:normal;font-size:12px;color:var(--ink3)}
+.pnum-extra a{font-size:13.5px;font-weight:700;color:var(--ink2);direction:ltr;unicode-bidi:isolate;
+  background:var(--o-soft);border:1px solid var(--o-line);border-radius:10px;padding:4px 9px}
+.nonum{display:flex;align-items:center;gap:9px;background:var(--o-soft);border:1px dashed var(--o-line);
+  border-radius:16px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:800}
+.nonum svg{width:19px;height:19px;stroke-width:2;color:var(--o);flex:0 0 auto}
+.nonum span{line-height:1.35}

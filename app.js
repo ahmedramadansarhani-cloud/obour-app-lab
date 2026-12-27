@@ -135,8 +135,14 @@ function searchList(q){
   return out.map(function(x){return x.p;});
 }
 /* search-core:end */
-const phone=p=>(p.ph||'').replace(/\D/g,'');
-const waLink=p=>{const ph=phone(p);return ph?('https://wa.me/2'+ph):null;};
+const digitsOf=v=>String(v==null?'':v).replace(/\D/g,'');
+/* موبايل مصري = 11 رقم ويبدأ 01. أي رقم تاني (زي الأرضي 02) مش موبايل ومفيش له واتساب */
+const isMobileNum=d=>/^01\d{9}$/.test(d);
+const phone=p=>digitsOf(p.ph);
+/* كل الأرقام اللي في البيانات زي ما هي: الأساسي الأول وبعده الباقي، من غير تكرار */
+const allPhones=p=>{const out=[];const add=v=>{const d=digitsOf(v);if(d&&out.indexOf(d)<0)out.push(d);};add(p.ph);(p.tels||[]).forEach(add);return out;};
+/* لينك واتساب بس لو فيه رقم موبايل حقيقي — مش بنخترع رقم */
+const waLink=p=>{const a=allPhones(p);for(let i=0;i<a.length;i++){if(isMobileNum(a[i]))return 'https://wa.me/2'+a[i];}return null;};
 const mapsLink=p=>p.m||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+(p.ad||'')+' العبور'));
 const isNew=p=>/^2026-12/.test(String(p.seen||''));
 function rateHTML(p){
@@ -159,7 +165,7 @@ function prow(p){
    +'<div class="body"><h3>'+esc(p.n)+'</h3>'
    +'<div class="meta">'+esc(LABEL[p.c])+' · '+esc(p.a)+'</div>'
    +'<div class="foot">'+rateHTML(p)+((p.d>0)?'<span style="color:var(--ink3)">'+dist(p.d)+'</span>':'')+'</div></div>'
-   +'<span class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5c1 2.5 3 4.5 5.5 5.5L14.5 13 18.5 14.5V18c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5z"/></svg></span>'
+   +(allPhones(p).length?'<span class="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5c1 2.5 3 4.5 5.5 5.5L14.5 13 18.5 14.5V18c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5z"/></svg></span>':'')
    +'</a>';
 }
 function railHTML(){
@@ -277,7 +283,8 @@ function viewSaved(){
 }
 function openSheet(id,opts){
   const p=P.find(x=>x.id===id); if(!p) return false;
-  const wa=waLink(p), ph=phone(p), on=saved.has(p.id);
+  const wa=waLink(p), on=saved.has(p.id), phones=allPhones(p), mainPh=phones[0]||'', extraPh=phones.slice(1);
+  const askNum='https://wa.me/201149649698?text='+encodeURIComponent('رقم '+p.n+' — '+p.a+': ');
   const panel=$('#panel');
   panel.innerHTML='<div class="grab"></div>'
    +'<div class="heroimg"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
@@ -288,8 +295,13 @@ function openSheet(id,opts){
    +(p.r?'<div class="rate-line">'+rateHTML(p)+'</div>':'')
    +(p.ad?'<div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>'+esc(p.ad)+'</span></div>':'')
    +(p.note?'<div class="note">'+esc(p.note)+'</div>':'')
+   +'<div class="pnums">'
+   +(mainPh
+      ?'<div class="pnum-main"><b dir="ltr">'+esc(mainPh)+'</b><a class="btn" href="tel:'+esc(mainPh)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5c1 2.5 3 4.5 5.5 5.5L14.5 13 18.5 14.5V18c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5z"/></svg>اتصل</a></div>'
+      :'<a class="nonum" href="'+askNum+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.5L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><span>الرقم مش متسجل — ابعتلنا رقمه</span></a>')
+   +(extraPh.length?'<div class="pnum-extra"><i>أرقام تانية:</i>'+extraPh.map(n=>'<a href="tel:'+esc(n)+'" dir="ltr">'+esc(n)+'</a>').join('')+'</div>':'')
+   +'</div>'
    +'<div class="acts2">'
-   +(ph?'<a class="btn" href="tel:'+ph+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5c1 2.5 3 4.5 5.5 5.5L14.5 13 18.5 14.5V18c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5z"/></svg>اتصل</a>':'')
    +(wa?'<a class="btn dark" href="'+wa+'" target="_blank" rel="noopener">واتساب</a>':'')
    +'<a class="btn ghost" href="'+esc(mapsLink(p))+'" target="_blank" rel="noopener" style="grid-column:1/-1">الاتجاهات على الخريطة</a>'
    +'</div></div>';
