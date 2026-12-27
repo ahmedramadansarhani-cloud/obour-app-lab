@@ -139,7 +139,7 @@ function viewCat(){
     return '<section class="cathead"><img src="'+icat('market')+'" alt=""><div><h1>كل الأماكن</h1><p>'+list.length+' مكان في '+(state.area?(AREA_BY[state.area]?AREA_BY[state.area].t+(AREA_BY[state.area].s?' — '+AREA_BY[state.area].s:''):state.area):'كل العبور')+'</p></div></section>'+sortsHTML()+resultsHTML(list);
   }
   const list=catPlaces(k);
-  let h='<section class="cathead"><img src="'+icat(k)+'" alt=""><div><h1>'+esc(LABEL[k])+'</h1><p>'(list.length?list.length+' مكان في '+(state.area?(AREA_BY[state.area]?AREA_BY[state.area].t+(AREA_BY[state.area].s?' — '+AREA_BY[state.area].s:''):state.area):'كل العبور'):'مفيش أماكن مسجلة لسه')+'</p></div></section>';
+  let h='<section class="cathead"><img src="'+icat(k)+'" alt=""><div><h1>'+esc(LABEL[k])+'</h1><p>'+(list.length?list.length+' مكان في '+(state.area?(AREA_BY[state.area]?AREA_BY[state.area].t+(AREA_BY[state.area].s?' — '+AREA_BY[state.area].s:''):state.area):'كل العبور'):'مفيش أماكن مسجلة لسه')+'</p></div></section>';
   if(!list.length) return h+emptyHTML(k);
   return h+sortsHTML()+resultsHTML(sortList(list));
 }
