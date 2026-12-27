@@ -30,7 +30,108 @@ const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
 const icat=k=>'img/cat/'+(ICON[k]||'market')+'.webp';
 const inArea=p=>!state.area||groupOf(p)===state.area;
 const catPlaces=k=>P.filter(p=>(!k||p.c===k)&&inArea(p));
-const searchList=q=>{q=q.trim(); if(!q) return []; const t=q.toLowerCase(); return P.filter(p=>inArea(p)&&((p.n+' '+(p.ad||'')+' '+(p.note||'')+' '+LABEL[p.c]).toLowerCase().includes(t)));};
+/* search-core:start */
+const AR_TASHKEEL=/[\u064B-\u0652\u0670\u0640]/g;
+function arNorm(s){
+  return String(s==null?'':s)
+    .replace(AR_TASHKEEL,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0649/g,'\u064A')
+    .replace(/\u0624/g,'\u0648')
+    .replace(/\u0626/g,'\u064A')
+    .replace(/\u0621/g,'')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-1632))
+    .replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-1776))
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu,' ')
+    .trim().replace(/\s+/g,' ');
+}
+function arStem(w){
+  if(w.length>3&&w.slice(0,2)==='\u0627\u0644') w=w.slice(2);
+  if(w.length>3&&w.slice(-1)==='\u0647') w=w.slice(0,-1);
+  if(w.length>4&&w.slice(-2)==='\u0627\u062A') w=w.slice(0,-2);
+  if(w.length>4&&(w.slice(-2)==='\u0648\u0646'||w.slice(-2)==='\u064A\u0646')) w=w.slice(0,-2);
+  return w;
+}
+function arFold(s){return arNorm(s).split(' ').map(arStem).join(' ');}
+const STOP={ '\u0641\u064A':1,'\u0645\u0646':1,'\u0639\u0644\u0649':1,'\u0639\u0646':1,'\u0645\u0639':1,'\u0639\u0646\u062F':1,'\u064A\u0627':1,'\u0627\u0648':1,'\u0648':1,'\u0647\u0648':1,'\u0647\u064A':1,'\u0627\u0646\u0627':1,'\u0639\u0627\u064A\u0632':1,'\u0639\u0627\u0648\u0632':1,'\u0645\u062D\u062A\u0627\u062C':1,'\u0641\u064A\u0646':1,'\u0644\u064A\u0647':1,'\u0627\u064A\u0647':1,'\u0627\u064A\u0647\u061F':1 };
+const SEARCH_FIELDS=[['name',100],['kw',60],['cat',40],['area',30],['ad',10],['note',6]];
+const GENERIC={'\u062F\u0643\u062A\u0648\u0631':1,'\u062F\u0643\u062A\u0648\u0631\u0647':1,'\u0645\u0647\u0646\u062F\u0633':1,'\u0627\u0633\u062A\u0627\u0630':1,'\u0634\u064A\u062E':1,'\u062D\u0627\u062C':1};
+const SIDX=P.map(function(p){
+  const g=groupOf(p), ga=AREA_BY[g];
+  const areaText=[p.a||'', ga?ga.t:'', ga?ga.s:'', ga?(ga.m||[]).join(' '):''].join(' ');
+  const o={p:p};
+  o.name=arFold(p.n);
+  o.kw=arFold(p.k||'');
+  o.cat=arFold(LABEL[p.c]||'');
+  o.area=arFold(areaText);
+  o.ad=arFold(p.ad||'');
+  o.note=arFold(p.note||'');
+  o.nameRaw=arNorm(p.n);
+  o.nameC=o.name.replace(/ /g,'');
+  o.kwC=o.kw.replace(/ /g,'');
+  o.catC=o.cat.replace(/ /g,'');
+  o.areaC=o.area.replace(/ /g,'');
+  o.adC=o.ad.replace(/ /g,'');
+  o.noteC=o.note.replace(/ /g,'');
+  return o;
+});
+function qHit(v,vc,t,tc){
+  if(!v) return 0;
+  if((' '+v+' ').indexOf(' '+t+' ')>=0) return 3;
+  if(t.length>=4&&v.split(' ').some(function(x){return x.indexOf(t)===0;})) return 2;
+  if(tc.length>=5&&vc&&vc.indexOf(tc)>=0) return 1;
+  return 0;
+}
+function searchScore(o,tokens,phrase,rawPhrase){
+  let total=0;
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i], tc=t.replace(/ /g,'');
+    let best=0;
+    for(let f=0;f<SEARCH_FIELDS.length;f++){
+      const key=SEARCH_FIELDS[f][0];
+      let w=SEARCH_FIELDS[f][1];
+      if(key==='name'&&GENERIC[t]) w=50;
+      const q=qHit(o[key],o[key+'C'],t,tc);
+      if(q){ const v=w*(q===3?1:(q===2?0.85:0.6)); if(v>best) best=v; }
+    }
+    if(!best) return 0;
+    total+=best;
+  }
+  if(phrase&&!(tokens.length===1&&GENERIC[tokens[0]])){
+    if((' '+o.name+' ').indexOf(' '+phrase+' ')>=0) total+=90;
+    else if(o.name.indexOf(phrase)>=0) total+=60;
+  }
+  if(rawPhrase&&(' '+o.nameRaw+' ').indexOf(' '+rawPhrase+' ')>=0) total+=30;
+  if(tokens.length>1){
+    let inName=0;
+    for(let i=0;i<tokens.length;i++){ if((' '+o.name+' ').indexOf(' '+tokens[i]+' ')>=0) inName++; }
+    if(inName===tokens.length) total+=40;
+  }
+  return total;
+}
+function searchList(q){
+  const phrase=arFold(q);
+  if(!phrase) return [];
+  let tokens=phrase.split(' ').filter(function(t){return t&&!STOP[t];});
+  if(!tokens.length) tokens=phrase.split(' ');
+  const out=[];
+  for(let i=0;i<SIDX.length;i++){
+    const o=SIDX[i];
+    if(!inArea(o.p)) continue;
+    const s=searchScore(o,tokens,phrase,arNorm(q));
+    if(s>0) out.push({p:o.p,s:s});
+  }
+  out.sort(function(a,b){
+    if(b.s!==a.s) return b.s-a.s;
+    const da=a.p.d==null?9e9:a.p.d, db=b.p.d==null?9e9:b.p.d;
+    if(da!==db) return da-db;
+    return String(a.p.n).localeCompare(String(b.p.n),'ar');
+  });
+  return out.map(function(x){return x.p;});
+}
+/* search-core:end */
 const phone=p=>(p.ph||'').replace(/\D/g,'');
 const waLink=p=>{const ph=phone(p);return ph?('https://wa.me/2'+ph):null;};
 const mapsLink=p=>p.m||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' '+(p.ad||'')+' العبور'));
@@ -162,7 +263,7 @@ function fillSearch(){
   if(!state.q.trim()){ el.innerHTML='<div class="empty-box"><h3>اكتب حاجة</h3><p>صيدلية، مخبز، جزار، دكتور أسنان، سوبر ماركت...</p></div>'; return; }
   const list=searchList(state.q);
   el.innerHTML='<div class="sec-h" style="margin-bottom:10px"><h2>نتايج البحث</h2><span>'+list.length+'</span></div>'
-    +(list.length? '<div class="plist">'+list.map(prow).join('')+'</div>' : '<div class="empty-box"><h3>مفيش نتايج</h3><p>مفيش مكان بالاسم ده. جرّب كلمة أقصر، أو ابعتهولنا نضيفه.</p></div>');
+    +(list.length? '<div class="plist">'+list.map(prow).join('')+'</div>' : '<div class="empty-box"><h3>مفيش نتايج لـ«'+esc(state.q.trim())+'»</h3><p>مفيش مكان مسجّل بالكلمة دي. جرّب كلمة تانية، أو ابعتلنا المكان وهنضيفه.</p><a class="btn" href="'+WA+'?text='+encodeURIComponent('عايز أضيف مكان في العبور — بدوّر على: '+state.q.trim())+'" target="_blank" rel="noopener">ابعت مكان على واتساب</a></div>');
   lazyObserve();
 }
 function viewSaved(){
