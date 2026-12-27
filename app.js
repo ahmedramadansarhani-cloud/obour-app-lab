@@ -33,6 +33,12 @@ const storeSaved=()=>localStorage.setItem('ob_saved',JSON.stringify([...saved]))
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
 const icat=k=>'img/cat/'+(ICON[k]||'market')+'.webp';
+/* مكان من غير صورة حقيقية: بنعرض أيقونة القسم صغيرة جانب الاسم، مش صورة كبيرة مكبّرة */
+const CATPIC=/^img\/cat\//;
+/* صور مش بتاعة المكان: أوضة نوم على مستشفى التعافي، وصورة سيتي ماركت الظهير نفسها مكررة على المجد */
+const BADPIC={p18:1,n37:1};
+const hasPhoto=p=>!!p.img&&!CATPIC.test(p.img)&&!BADPIC[p.id];
+const picoHTML=p=>'<span class="pico"><img src="'+icat(p.c)+'" alt=""></span>';
 const inArea=p=>!state.area||groupOf(p)===state.area;
 const catPlaces=k=>P.filter(p=>(!k||p.c===k)&&inArea(p));
 /* search-core:start */
@@ -152,18 +158,21 @@ function rateHTML(p){
   return '<span class="star">★</span> <b style="color:var(--ink)">'+esc(p.r)+'</b>'+(p.rv?' <span style="color:var(--ink3)">('+esc(p.rv)+')</span>':'');
 }
 function pcard(p){
-  return '<a class="pcard" href="'+placeHash(p.id)+'" data-place="'+esc(p.id)+'">'
-   +'<div class="ph"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
+  const ph=hasPhoto(p);
+  return '<a class="pcard'+(ph?'':' nopic')+'" href="'+placeHash(p.id)+'" data-place="'+esc(p.id)+'">'
+   +(ph?'<div class="ph"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
    +(isNew(p)?'<span class="pill new">جديد</span>':'')
-   +(p.r?'<span class="pill">★ '+esc(p.r)+'</span>':'')+'</div>'
-   +'<div class="pc"><h3>'+esc(p.n)+'</h3>'
+   +(p.r?'<span class="pill">★ '+esc(p.r)+'</span>':'')+'</div>':'')
+   +'<div class="pc"><h3>'+(ph?'':picoHTML(p))+esc(p.n)+'</h3>'
    +'<div class="meta">'+esc(LABEL[p.c])+' · '+esc(p.a)+'</div>'
    +'<div class="foot">'+rateHTML(p)+'<span style="margin-inline-start:auto;color:var(--ink3)">'+(p.d>0?dist(p.d):'')+'</span></div>'
    +'</div></a>';
 }
 function prow(p){
+  const ph=hasPhoto(p);
   return '<a class="prow" href="'+placeHash(p.id)+'" data-place="'+esc(p.id)+'">'
-   +'<div class="thumb"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'"></div>'
+   +(ph?'<div class="thumb"><img data-src="'+esc(p.img)+'" alt="'+esc(p.n)+'"></div>'
+     :'<div class="thumb nopic"><img src="'+icat(p.c)+'" alt=""></div>')
    +'<div class="body"><h3>'+esc(p.n)+'</h3>'
    +'<div class="meta">'+esc(LABEL[p.c])+' · '+esc(p.a)+'</div>'
    +'<div class="foot">'+rateHTML(p)+((p.d>0)?'<span style="color:var(--ink3)">'+dist(p.d)+'</span>':'')+'</div></div>'
@@ -318,12 +327,15 @@ function openSheet(id,opts){
   const p=P.find(x=>x.id===id); if(!p) return false;
   const wa=waLink(p), on=saved.has(p.id), phones=allPhones(p), mainPh=phones[0]||'', extraPh=phones.slice(1);
   const askNum='https://wa.me/201149649698?text='+encodeURIComponent('رقم '+p.n+' — '+p.a+': ');
-  const panel=$('#panel');
+  const panel=$('#panel'), ph=hasPhoto(p);
+  const btns='<button class="close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+   +'<button class="savebtn '+(on?'on':'')+'" data-save="'+esc(p.id)+'"><svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.5 12 20 12 20z"/></svg></button>';
   panel.innerHTML='<div class="grab"></div>'
-   +'<div class="heroimg"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
-   +'<button class="close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
-   +'<button class="savebtn '+(on?'on':'')+'" data-save="'+esc(p.id)+'"><svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.5 12 20 12 20z"/></svg></button></div>'
-   +'<div class="content"><h2>'+esc(p.n)+'</h2>'
+   +(ph?'<div class="heroimg"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'+btns+'</div>'
+     :'<div class="sheettop">'+btns+'</div>')
+   +'<div class="content">'
+   +(ph?'<h2>'+esc(p.n)+'</h2>'
+     :'<h2 class="withico">'+picoHTML(p)+'<span>'+esc(p.n)+'</span></h2>')
    +'<div class="tags"><span class="tag o">'+esc(LABEL[p.c])+'</span><span class="tag">'+esc(p.a)+'</span>'+((p.d>0)?'<span class="tag">'+dist(p.d)+'</span>':'')+'</div>'
    +(p.r?'<div class="rate-line">'+rateHTML(p)+'</div>':'')
    +(p.ad?'<div class="addr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>'+esc(p.ad)+'</span></div>':'')
@@ -338,6 +350,7 @@ function openSheet(id,opts){
    +(wa?'<a class="btn dark" href="'+wa+'" target="_blank" rel="noopener">واتساب</a>':'')
    +'<a class="btn ghost" href="'+esc(mapsLink(p))+'" target="_blank" rel="noopener" style="grid-column:1/-1">الاتجاهات على الخريطة</a>'
    +'</div></div>';
+  watchFit(panel);
   $('#sheet').classList.add('open');
   document.body.style.overflow='hidden';
   if(!(opts&&opts.silent)){
@@ -409,11 +422,25 @@ function render(){
   scrollRail();
 }
 let LO=null;
+/* صورة طويلة أوي أو عريضة أوي (زي لوجو) تتعرض كاملة بـ contain بدل ما تتقص */
+function fitCheck(i){
+  if(!i.naturalWidth||!i.naturalHeight) return;
+  const r=i.naturalWidth/i.naturalHeight;
+  if(r<0.72||r>2.6) i.classList.add('fit'); else i.classList.remove('fit');
+}
+function watchFit(root){
+  (root||document).querySelectorAll('img').forEach(function(i){
+    if(i.dataset.fitw) return; i.dataset.fitw='1';
+    if(i.complete&&i.naturalWidth) fitCheck(i);
+    else i.addEventListener('load',function(){fitCheck(i);});
+  });
+}
 function lazyObserve(){
   if(!('IntersectionObserver' in window)){ document.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.getAttribute('data-src');}); return; }
   if(LO) LO.disconnect();
   LO=new IntersectionObserver((es)=>{es.forEach(e=>{ if(e.isIntersecting){ const i=e.target; i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); LO.unobserve(i);} });},{rootMargin:'0px'});
   document.querySelectorAll('img[data-src]').forEach(i=>LO.observe(i));
+  watchFit(document);
 }
 function route(){
   const h=location.hash||'#/';
