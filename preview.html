@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل العبور — معاينة تقسيم المدينتين</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#111827; --muted:#6b7280; --line:#e6e4df; --bg:#f6f5f1; --card:#fff;
+    --accent:#0f766e; --accent-soft:#e7f3f0; --wa:#1faa53; --warn:#b42318; --warn-bg:#fdf2f0;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic","Tahoma",sans-serif;
+    font-size:15px; line-height:1.6; padding-bottom:34px;
+  }
+  .wrap{max-width:430px;margin:0 auto;padding:0 12px}
+
+  /* ===== sticky city bar ===== */
+  .bar{
+    position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line);
+    padding:9px 12px 10px;
+  }
+  .bar .brand{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+  .brand b{font-size:14px;letter-spacing:-.2px}
+  .brand span{font-size:11px;color:var(--muted)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+  .seg{display:flex;background:#eeede8;border-radius:12px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;
+    color:var(--muted);padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;
+  }
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+  /* ===== city head ===== */
+  .cityhead{margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+  .cityhead h1{margin:0;font-size:19px;letter-spacing:-.3px}
+  .cityhead .dev{font-size:13px;color:var(--accent);font-weight:600;margin-top:2px}
+  .cityhead .note{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* ===== sections ===== */
+  section{margin-top:16px}
+  .stitle{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+  .stitle h2{margin:0;font-size:15px;letter-spacing:-.2px}
+  .stitle small{font-size:11px;color:var(--muted)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .row{display:flex;align-items:flex-start;gap:9px;padding:8px 13px;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .idx{font-size:11px;color:var(--muted);min-width:14px;padding-top:3px;font-variant-numeric:tabular-nums}
+  .row .txt{flex:1;min-width:0}
+  .row .nm{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .row .ds{font-size:12px;color:var(--muted);margin-top:1px}
+  .num{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;line-height:1.5}
+  .grp{font-size:11.5px;font-weight:700;color:var(--muted);padding:10px 13px 4px;background:#fbfaf7}
+
+  /* ===== complaint ===== */
+  .warnbox{background:var(--warn-bg);border:1px solid #f3c9c3;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#7a271a;margin:0 0 10px}
+  .warnbox b{color:var(--warn)}
+  ol.steps{margin:0;padding-inline-start:18px;font-size:13px}
+  ol.steps li{margin-bottom:5px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;
+    font-weight:700;font-size:14.5px;padding:12px;border-radius:12px;margin-top:9px}
+  .btn.wa{background:var(--wa);color:#fff}
+  .btn.tel{background:#eef2f6;color:#1f2937}
+  .btn small{font-weight:600;opacity:.85;font-size:12px}
+  .pad{padding:13px}
+
+  /* ===== places ===== */
+  .filters{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{border:1px solid var(--line);background:#fff;color:#374151;font:inherit;font-size:12.5px;
+    font-weight:600;padding:6px 11px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .place{display:flex;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line)}
+  .place:last-child{border-bottom:0}
+  .thumb{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+  .place .nm{font-weight:600;font-size:14.5px}
+  .tags{display:flex;gap:5px;margin-top:3px;flex-wrap:wrap}
+  .tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px}
+  .tag.city{background:#eef2ff;color:#3730a3}
+  .tag.dist{background:#f1f5f2;color:#3f5c50}
+  .place .ph{font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  .empty{padding:16px 13px;font-size:12.5px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px}
+  .tile{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+  .tile .tn{font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .tile .td{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  footer{margin:20px 2px 0;font-size:11px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand"><span class="dot"></span><b>دليل العبور</b><span>معاينة</span></div>
+  <div class="seg" id="seg">
+    <button data-city="old">العبور</button>
+    <button data-city="new">العبور الجديدة</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="cityhead">
+    <h1 id="cityName"></h1>
+    <div class="dev" id="cityDev"></div>
+    <div class="note" id="cityNote"></div>
+  </div>
+
+  <section>
+    <div class="stitle"><h2>الأحياء</h2><small id="distCount"></small></div>
+    <div class="card" id="districts"></div>
+  </section>
+
+  <section>
+    <div class="stitle"><h2>الشكوى</h2><small>بتتوجه للجهاز الصح</small></div>
+    <div class="card" id="complaint"></div>
+  </section>
+
+  <section>
+    <div class="stitle"><h2>الأماكن</h2><small>مدينة + حي</small></div>
+    <div class="filters" id="cityFilter"></div>
+    <div class="filters" id="distFilter"></div>
+    <div class="card" id="places"></div>
+  </section>
+
+  <footer>
+    الأرقام والأسماء من إعلانات جهازي المدينة الرسمية. اللي مش متأكد منه مش مكتوب على الشاشة.
+  </footer>
+</div>
+
+<script>
+const OLD = {
+  key:'old',
+  name:'العبور',
+  dev:'جهاز تنمية مدينة العبور',
+  note:'المدينة القديمة. الأحياء بأرقامها.',
+  districts:[
+    {n:'الحي الأول',  d:'أقدم حي، وسط المدينة، وفيه محلية ٥ ومحلية ٦'},
+    {n:'الحي الثاني', d:'مركز المدينة، بيفصله عن الأول شارع أحمد بن طولون'},
+    {n:'الحي الثالث', d:'عمارات وخدمات، وفيه مسجد الروضة'},
+    {n:'الحي الرابع', d:'هادي، إسكان متوسط'},
+    {n:'الحي الخامس', d:'أول حي فيلات، قرب مستشفى فريد حبيب'},
+    {n:'الحي السادس', d:'شقق من غير فلل'},
+    {n:'الحي السابع', d:'بيتعرف بحي العليا، قرب الجولف'},
+    {n:'الحي الثامن', d:'إسكان عائلي، قرب المنطقة الصناعية'},
+    {n:'الحي التاسع', d:'تجاري حول البلازا'}
+  ],
+  areas:[
+    {n:'جولف سيتي', d:'منطقة جنوب المدينة، بيحدها الحي السابع'},
+    {n:'الحي الترفيهي', d:'إسكان متوسط'},
+    {n:'حي الشباب', d:'إسكان شباب، بين الأول والتاني والثامن'},
+    {n:'المنطقة الصناعية', d:'أ و ب'}
+  ]
+};
+
+const NEW = {
+  key:'new',
+  name:'العبور الجديدة',
+  dev:'جهاز تنمية مدينة العبور الجديدة',
+  note:'مدينة مستقلة من ٢٠١٦. الاسم ظاهر والرقم صغير جنبه.',
+  groups:[
+    {label:'أحياء الناس ساكنة فيها', items:[
+      {n:'البستان', num:'١٦', d:'إعلان ١٤'},
+      {n:'الروضة',  num:'',   d:'إعلان ١٤'},
+      {n:'الصفا',   num:'',   d:'إعلان ١٤'},
+      {n:'الندى',   num:'',   d:'إعلان ١٤'},
+      {n:'النور',   num:'',   d:'إعلان ١٤'},
+      {n:'المروة',  num:'',   d:'إعلان ١٤'},
+      {n:'الياقوت', num:'١٣/١٤', d:''},
+      {n:'الواحة',  num:'١٣/١٤', d:''},
+      {n:'الماسة',  num:'١٣/١٤', d:''},
+      {n:'الفيروز', num:'١٤', d:'إعلان ١٤'}
+    ]},
+    {label:'مشروعات إسكان ومناطق مضافة', items:[
+      {n:'المجد',    num:'٣٩', d:'سكن لكل المصريين'},
+      {n:'الحرية',   num:'٣٩', d:'سكن لكل المصريين'},
+      {n:'الكرامة',  num:'٣٩', d:'سكن لكل المصريين'},
+      {n:'سكن مصر',  num:'٣٩', d:'إسكان متوسط'},
+      {n:'القادسية', num:'١٧', d:'توفيق أوضاع'},
+      {n:'الطلائع',  num:'٢٠/٢٧', d:'توفيق أوضاع'},
+      {n:'الأمل',    num:'٣٣', d:'توفيق أوضاع'}
+    ]}
+  ]
+};
+
+
+const ICON = {
+  store:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 5 4h14l1.5 5"/><path d="M4.5 9v10.5h15V9"/><path d="M9.5 19.5V14h5v5.5"/></svg>',
+  cart:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.3 9.5h9.6L19 7H6"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg>',
+  pill:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>',
+  hospital:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V6.5l8-3 8 3v14"/><path d="M12 9v6M9 12h6"/></svg>'
+};
+
+const PLACES = [
+  {name:'سنتر الحجاز', city:'old', cityName:'العبور', dist:'الحي الأول', ph:'', icon:'store'},
+  {name:'مستشفى العبور', city:'old', cityName:'العبور', dist:'الحي الأول', ph:'', icon:'hospital'},
+  {name:'كارفور العبور', city:'old', cityName:'العبور', dist:'جولف سيتي', ph:'', icon:'cart'},
+
+  {name:'ماركت التيسير', city:'new', cityName:'العبور الجديدة', dist:'الحرية', ph:'01009544285', icon:'cart'},
+  {name:'دريم ماركت', city:'new', cityName:'العبور الجديدة', dist:'الحرية', ph:'01013079097', icon:'cart'},
+  {name:'صيدلية الحياة', city:'new', cityName:'العبور الجديدة', dist:'المجد', ph:'01553000794', icon:'pill'},
+  {name:'صيدلية د. كريم مصطفى', city:'new', cityName:'العبور الجديدة', dist:'المجد', ph:'01040337733', icon:'pill'},
+  {name:'صيدلية د هيلث', city:'new', cityName:'العبور الجديدة', dist:'المجد', ph:'01042424656', icon:'pill'},
+  {name:'مؤمن ماركت', city:'new', cityName:'العبور الجديدة', dist:'المجد', ph:'01033637239', icon:'cart'}
+];
+
+const state = { city:'new', pCity:'new', pDist:'all' };
+
+function fromUrl(){
+  const p = new URLSearchParams(location.search);
+  if(p.get('city')==='old'||p.get('city')==='new') state.city = p.get('city');
+  else {
+    try{ const s = localStorage.getItem('obourCity'); if(s==='old'||s==='new') state.city = s; }catch(e){}
+  }
+  state.pCity = state.city;
+  if(p.get('pdist')) state.pDist = p.get('pdist');
+}
+
+function row(item, i, showNum){
+  return `<div class="row">
+    <div class="idx">${i+1}</div>
+    <div class="txt">
+      <div class="nm">${item.n}${showNum && item.num ? `<span class="num">${item.num}</span>` : ''}</div>
+      ${item.d ? `<div class="ds">${item.d}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function renderDistricts(){
+  const el = document.getElementById('districts');
+  const c = state.city==='old' ? OLD : NEW;
+  if(state.city==='old'){
+    let html = OLD.districts.map((d,i)=>row(d,i,false)).join('');
+    html += `<div class="grp">مناطق معروفة (مش أحياء مرقمة)</div>`;
+    html += OLD.areas.map(d=>`<div class="row"><div class="idx">—</div><div class="txt"><div class="nm">${d.n}</div>${d.d?`<div class="ds">${d.d}</div>`:''}</div></div>`).join('');
+    el.innerHTML = html;
+    document.getElementById('distCount').textContent = '٩ أحياء + ٤ مناطق';
+  } else {
+    let html = '';
+    NEW.groups.forEach(g=>{
+      html += `<div class="grp">${g.label}</div><div class="grid">`;
+      html += g.items.map(d=>`<div class="tile">
+        <div class="tn"><span>${d.n}</span>${d.num?`<span class="num">${d.num}</span>`:''}</div>
+        ${d.d?`<div class="td">${d.d}</div>`:''}
+      </div>`).join('');
+      html += `</div>`;
+    });
+    el.innerHTML = html;
+    document.getElementById('distCount').textContent = '١٧ اسم';
+  }
+}
+
+function renderComplaint(){
+  const el = document.getElementById('complaint');
+  if(state.city==='old'){
+    el.innerHTML = `<div class="pad">
+      <div class="warnbox"><b>لازم رقم شكوى الأول.</b> جهاز العبور مش بينظر أي رسالة واتساب من غير رقم شكوى من ١٥١٠٠.</div>
+      <ol class="steps">
+        <li>اتصل بـ <b>١٥١٠٠</b> وسجّل الشكوى وخد رقمها.</li>
+        <li>صوّر المشكلة وحدد اللوكيشن.</li>
+        <li>ابعت على واتساب الجهاز: الصور + اللوكيشن + بياناتك + رقم الشكوى.</li>
+      </ol>
+      <a class="btn wa" href="https://wa.me/201032275452" target="_blank" rel="noopener">واتساب جهاز العبور <small>01032275452</small></a>
+      <a class="btn tel" href="tel:15100">اتصل بـ ١٥١٠٠ <small>الخط الساخن</small></a>
+    </div>`;
+  } else {
+    el.innerHTML = `<div class="pad">
+      <div class="steps" style="margin-bottom:2px">الشكوى على واتساب الجهاز مباشرة، من غير رقم شكوى مقدم.</div>
+      <a class="btn wa" href="https://wa.me/201040077666" target="_blank" rel="noopener">واتساب جهاز العبور الجديدة <small>01040077766</small></a>
+      <a class="btn tel" href="tel:01010436632">خط الطوارئ <small>01010436632</small></a>
+      <a class="btn tel" href="tel:15100">١٥١٠٠ <small>الخط الساخن</small></a>
+    </div>`;
+  }
+}
+
+function renderFilters(){
+  const cf = document.getElementById('cityFilter');
+  const cities = [{k:'all',t:'الكل'},{k:'old',t:'العبور'},{k:'new',t:'العبور الجديدة'}];
+  cf.innerHTML = cities.map(c=>`<button class="chip ${state.pCity===c.k?'on':''}" data-pc="${c.k}">${c.t}</button>`).join('');
+
+  const df = document.getElementById('distFilter');
+  if(state.pCity==='all'){ df.innerHTML=''; df.style.display='none'; return; }
+  df.style.display='flex';
+  const ds = [...new Set(PLACES.filter(p=>p.city===state.pCity).map(p=>p.dist))];
+  df.innerHTML = [`<button class="chip ${state.pDist==='all'?'on':''}" data-pd="all">كل الأحياء</button>`]
+    .concat(ds.map(d=>`<button class="chip ${state.pDist===d?'on':''}" data-pd="${d}">${d}</button>`)).join('');
+}
+
+function renderPlaces(){
+  const list = PLACES.filter(p =>
+    (state.pCity==='all' || p.city===state.pCity) &&
+    (state.pDist==='all' || p.dist===state.pDist)
+  );
+  const el = document.getElementById('places');
+  if(!list.length){ el.innerHTML = `<div class="empty">مفيش أماكن في الاختيار ده.</div>`; return; }
+  el.innerHTML = list.map(p=>`<div class="place">
+    <div class="thumb">${ICON[p.icon]||ICON.store}</div>
+    <div style="flex:1;min-width:0">
+      <div class="nm">${p.name}</div>
+      <div class="tags"><span class="tag city">${p.cityName}</span><span class="tag dist">${p.dist}</span></div>
+      ${p.ph ? `<div class="ph">${p.ph}</div>` : ''}
+    </div>
+  </div>`).join('');
+}
+
+function renderCity(){
+  const c = state.city==='old' ? OLD : NEW;
+  document.getElementById('cityName').textContent = c.name;
+  document.getElementById('cityDev').textContent = c.dev;
+  document.getElementById('cityNote').textContent = c.note;
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on', b.dataset.city===state.city));
+  renderDistricts(); renderComplaint();
+  state.pCity = state.city; state.pDist = 'all';
+  renderFilters(); renderPlaces();
+}
+
+document.getElementById('seg').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-city]'); if(!b) return;
+  state.city = b.dataset.city;
+  try{ localStorage.setItem('obourCity', state.city); }catch(err){}
+  renderCity();
+});
+document.getElementById('cityFilter').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-pc]'); if(!b) return;
+  state.pCity = b.dataset.pc; state.pDist='all';
+  renderFilters(); renderPlaces();
+});
+document.getElementById('distFilter').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-pd]'); if(!b) return;
+  state.pDist = b.dataset.pd;
+  renderFilters(); renderPlaces();
+});
+
+fromUrl();
+renderCity();
+</script>
+</body>
+</html>
