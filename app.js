@@ -44,7 +44,7 @@ function arNorm(s){
     .replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-1632))
     .replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-1776))
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu,' ')
+    .replace(/[^0-9a-z\u0621-\u064A\u0660-\u0669\u06F0-\u06F9]+/g,' ')
     .trim().replace(/\s+/g,' ');
 }
 function arStem(w){
