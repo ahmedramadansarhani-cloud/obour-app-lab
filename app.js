@@ -163,6 +163,7 @@ function fillSearch(){
   const list=searchList(state.q);
   el.innerHTML='<div class="sec-h" style="margin-bottom:10px"><h2>نتايج البحث</h2><span>'+list.length+'</span></div>'
     +(list.length? '<div class="plist">'+list.map(prow).join('')+'</div>' : '<div class="empty-box"><h3>مفيش نتايج</h3><p>مفيش مكان بالاسم ده. جرّب كلمة أقصر، أو ابعتهولنا نضيفه.</p></div>');
+  lazyObserve();
 }
 function viewSaved(){
   const list=P.filter(p=>saved.has(p.id));
