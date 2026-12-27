@@ -254,3 +254,7 @@ main{padding-top:14px}
 @media (min-width:600px) and (max-width:899px){
   .cats{grid-template-columns:repeat(6,1fr)}
 }
+
+.addyours{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+.addyours .btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:12px;background:var(--o);color:#fff;font-weight:800;font-size:14px;text-decoration:none}
+.addyours span{font-size:12px;color:var(--ink3)}
