@@ -18,6 +18,8 @@ const AREAS=[
 function groupOf(p){for(const a of AREAS){if(a.m.indexOf(p.a)>=0) return a.k;} return p.a;}
 const AC={}; AREAS.forEach(a=>AC[a.k]=0); P.forEach(p=>{const g=groupOf(p); AC[g]=(AC[g]||0)+1;});
 const AREA_BY={}; AREAS.forEach(a=>AREA_BY[a.k]=a);
+const areaName=k=>{const a=AREA_BY[k];return a?(a.t+(a.s?' — '+a.s:'')):k;};
+const areaShort=k=>{const a=AREA_BY[k];return a?a.t:k;};
 const LABEL={}; CATS.forEach(c=>LABEL[c[0]]=c[1]);
 const ICON={market:'market',bread:'bread',pharmacy:'pharmacy',clinic:'clinic',restaurants:'grill',coffee:'coffee',veg:'veg',meat:'meat',laundry:'laundry',workshops:'tools',transport:'bus',school:'school',gym:'gym',home:'home',gov:'gov',fuel:'fuel',barber:'barber',gas:'fuel',tutoring:'school',electrician:'tools',plumber:'tools'};
 const WA='https://wa.me/201149649698';
@@ -206,12 +208,17 @@ function viewHome(){
   const fresh=all.filter(isNew).slice(0,10);
   const top=all.filter(p=>p.r&&parseFloat(p.r)>=4.4).sort((a,b)=>parseFloat(b.r)-parseFloat(a.r)).slice(0,10);
   let h=heroHTML();
+  if(state.area&&!all.length){
+    h+='<div class="empty-box" style="margin-top:14px"><h3>مفيش أماكن في '+esc(areaShort(state.area))+' لسه</h3>'
+      +'<p>الدليل فيه '+P.length+' مكان في العبور، بس مفيش ولا واحد مسجّل في '+esc(areaShort(state.area))+' لحد دلوقتي. اختار منطقة تانية من الشريط فوق، أو شوف كل العبور.</p>'
+      +'<button class="btn" data-area="">شوف كل العبور</button></div>';
+  }
   h+='<a class="cmpb" href="complaint.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v5M12 17.5v.1"/><path d="M10.3 4.2L2.9 17.1A2 2 0 004.6 20h14.8a2 2 0 001.7-2.9L13.7 4.2a2 2 0 00-3.4 0z"/></svg></span><span class="t"><b>عندك شكوى؟</b><i>اختار النوع والمكان، والشكوى تتبعت واتساب لجهاز مدينة العبور الجديدة</i></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>';
   h+='<section class="sec"><div class="sec-h"><h2>الأقسام</h2><span>'+CATS.length+' قسم</span></div><div class="cats">'+catsHTML()+'</div></section>';
   h+=rowHTML('الأقرب ليك','مرتب بالأقرب من البستان',near,'#/c/all');
   h+=rowHTML('جديد في المدينة','اتضاف الشهر ده',fresh,'#/c/all');
   h+=rowHTML('الناس بتقيّمها عالي','',top,'#/c/all');
-  h+='<section class="sec"><div class="sec-h"><h2>كل الأماكن</h2><span>'+all.length+' في '+(state.area||'كل العبور')+'</span><a href="#/c/all">شوف الكل</a></div>'
+  if(all.length) h+='<section class="sec"><div class="sec-h"><h2>كل الأماكن</h2><span>'+all.length+' في '+(state.area?areaShort(state.area):'كل العبور')+'</span><a href="#/c/all">شوف الكل</a></div>'
     +'<div class="plist">'+all.slice(0,12).map(prow).join('')+'</div></section>';
   h+='<p class="foot-note">دليل <b>العبور الجديدة</b> — الأماكن والأرقام بتتحدّث من أهل المدينة.<br>لقيت مكان غلط أو ناقص؟ ابعتلنا.</p>';
   return h;
@@ -226,8 +233,16 @@ function sortsHTML(){
   const o=[['near','الأقرب'],['rate','الأعلى تقييم'],['name','أبجدي']];
   return '<div class="sorts">'+o.map(x=>'<button class="'+(state.sort===x[0]?'on':'')+'" data-sort="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
 }
-function resultsHTML(list){
-  if(!list.length) return '<div class="empty-box"><h3>مفيش نتايج</h3><p>جرّب كلمة تانية أو شوف كل العبور.</p><button class="btn" data-area="">شوف كل العبور</button></div>';
+function resultsHTML(list,catKey){
+  if(!list.length){
+    if(state.area){
+      const nm=(catKey&&catKey!=='all')?(LABEL[catKey]||'أماكن'):'أماكن';
+      return '<div class="empty-box"><h3>مفيش '+esc(nm)+' في '+esc(areaShort(state.area))+'</h3>'
+        +'<p>مفيش ولا '+esc(nm==='أماكن'?'مكان':nm)+' مسجّل في '+esc(areaShort(state.area))+' لحد دلوقتي. اختار منطقة تانية من الشريط فوق، أو شوف كل العبور.</p>'
+        +'<button class="btn" data-area="">شوف كل العبور</button></div>';
+    }
+    return '<div class="empty-box"><h3>مفيش نتايج</h3><p>جرّب كلمة تانية أو شوف كل العبور.</p><button class="btn" data-area="">شوف كل العبور</button></div>';
+  }
   return '<div class="plist">'+list.map(prow).join('')+'</div>';
 }
 function emergencyHTML(){
@@ -237,11 +252,21 @@ function emergencyHTML(){
 }
 function emptyHTML(k){
   const emg=(k==='gov')?emergencyHTML():'';
+  const nm=LABEL[k]||'';
+  const total=P.filter(p=>p.c===k).length;
+  if(state.area&&total){
+    return emg+'<div class="empty-box" style="margin-top:'+(emg?'14px':'0')+'">'
+     +'<img src="'+icat(k)+'" alt="">'
+     +'<h3>مفيش '+esc(nm)+' في '+esc(areaShort(state.area))+'</h3>'
+     +'<p>فيه '+total+' '+esc(nm)+' في العبور، بس مفيش ولا واحد منهم في '+esc(areaShort(state.area))+'. شوف كل العبور أو اختار منطقة تانية.</p>'
+     +'<button class="btn" data-area="">شوف كل العبور</button>'
+     +'</div>';
+  }
   return emg+'<div class="empty-box" style="margin-top:'+(emg?'14px':'0')+'">'
    +'<img src="'+icat(k)+'" alt="">'
-   +'<h3>لسه بنجمع '+esc(LABEL[k])+'</h3>'
-   +'<p>مفيش أماكن مسجّلة هنا لحد دلوقتي. لو تعرف مكان كويس في العبور، ابعتهولنا بالاسم والرقم وهنضيفه.</p>'
-   +'<a class="btn" href="'+WA+'?text='+encodeURIComponent('عايز أضيف مكان في العبور — القسم: '+LABEL[k])+'" target="_blank" rel="noopener">ابعت مكان على واتساب</a>'
+   +'<h3>لسه بنجمع '+esc(nm)+'</h3>'
+   +'<p>'+(state.area?'مفيش '+esc(nm)+' مسجّلين في '+esc(areaShort(state.area))+' ولا في العبور كلها لحد دلوقتي.':'مفيش أماكن مسجّلة هنا لحد دلوقتي.')+' لو تعرف مكان كويس في العبور، ابعتهولنا بالاسم والرقم وهنضيفه.</p>'
+   +'<a class="btn" href="'+WA+'?text='+encodeURIComponent('عايز أضيف مكان في العبور — القسم: '+nm)+'" target="_blank" rel="noopener">ابعت مكان على واتساب</a>'
    +(state.area?' <button class="btn ghost" data-area="">شوف كل العبور</button>':'')
    +'</div>';
 }
@@ -253,13 +278,18 @@ function viewCat(){
   const k=state.cat;
   if(k==='all'){
     const list=sortList(P.filter(inArea));
-    return '<section class="cathead"><img src="'+icat('market')+'" alt=""><div><h1>كل الأماكن</h1><p>'+list.length+' مكان في '+(state.area?(AREA_BY[state.area]?AREA_BY[state.area].t+(AREA_BY[state.area].s?' — '+AREA_BY[state.area].s:''):state.area):'كل العبور')+'</p></div></section>'+sortsHTML()+resultsHTML(list);
+    const an=state.area?areaName(state.area):'كل العبور';
+    const ap=list.length?list.length+' مكان في '+an:('مفيش ولا مكان مسجّل في '+areaShort(state.area));
+    return '<section class="cathead"><img src="'+icat('market')+'" alt=""><div><h1>كل الأماكن</h1><p>'+ap+'</p></div></section>'+sortsHTML()+resultsHTML(list,'all');
   }
   const list=catPlaces(k);
-  let h='<section class="cathead"><img src="'+icat(k)+'" alt=""><div><h1>'+esc(LABEL[k])+'</h1><p>'+(list.length?list.length+' مكان في '+(state.area?(AREA_BY[state.area]?AREA_BY[state.area].t+(AREA_BY[state.area].s?' — '+AREA_BY[state.area].s:''):state.area):'كل العبور'):'مفيش أماكن مسجلة لسه')+'</p></div></section>';
+  const an=state.area?areaName(state.area):'كل العبور';
+  const total=P.filter(p=>p.c===k).length;
+  const cp=list.length?list.length+' مكان في '+an:(state.area?(total?'فيه '+total+' '+esc(LABEL[k])+' في العبور':'مفيش أماكن مسجلة لسه'):'مفيش أماكن مسجلة لسه');
+  let h='<section class="cathead"><img src="'+icat(k)+'" alt=""><div><h1>'+esc(LABEL[k])+'</h1><p>'+cp+'</p></div></section>';
   h+=addYourselfHTML(k);
   if(!list.length) return h+emptyHTML(k);
-  return h+sortsHTML()+resultsHTML(sortList(list));
+  return h+sortsHTML()+resultsHTML(sortList(list),k);
 }
 function viewSearch(){
   return '<section class="hero" style="padding:14px"><form class="searchbar" id="sform" style="margin:0">'
@@ -272,7 +302,10 @@ function fillSearch(){
   if(!state.q.trim()){ el.innerHTML='<div class="empty-box"><h3>اكتب حاجة</h3><p>صيدلية، مخبز، جزار، دكتور أسنان، سوبر ماركت...</p></div>'; return; }
   const list=searchList(state.q);
   el.innerHTML='<div class="sec-h" style="margin-bottom:10px"><h2>نتايج البحث</h2><span>'+list.length+'</span></div>'
-    +(list.length? '<div class="plist">'+list.map(prow).join('')+'</div>' : '<div class="empty-box"><h3>مفيش نتايج لـ«'+esc(state.q.trim())+'»</h3><p>مفيش مكان مسجّل بالكلمة دي. جرّب كلمة تانية، أو ابعتلنا المكان وهنضيفه.</p><a class="btn" href="'+WA+'?text='+encodeURIComponent('عايز أضيف مكان في العبور — بدوّر على: '+state.q.trim())+'" target="_blank" rel="noopener">ابعت مكان على واتساب</a></div>');
+    +(list.length? '<div class="plist">'+list.map(prow).join('')+'</div>'
+      : (state.area
+        ? '<div class="empty-box"><h3>مفيش نتايج لـ«'+esc(state.q.trim())+'» في '+esc(areaShort(state.area))+'</h3><p>البحث محصور في '+esc(areaShort(state.area))+' دلوقتي. شيل فلتر المنطقة أو جرّب كلمة تانية.</p><button class="btn" data-area="">شوف كل العبور</button></div>'
+        : '<div class="empty-box"><h3>مفيش نتايج لـ«'+esc(state.q.trim())+'»</h3><p>مفيش مكان مسجّل بالكلمة دي. جرّب كلمة تانية، أو ابعتلنا المكان وهنضيفه.</p><a class="btn" href="'+WA+'?text='+encodeURIComponent('عايز أضيف مكان في العبور — بدوّر على: '+state.q.trim())+'" target="_blank" rel="noopener">ابعت مكان على واتساب</a></div>'));
   lazyObserve();
 }
 function viewSaved(){
@@ -331,8 +364,26 @@ function addSheet(){
    +'<button class="btn ghost" data-close>إلغاء</button></div></div>';
   $('#sheet').classList.add('open');
 }
+function scrollRail(){
+  const rail=$('#rail'); if(!rail) return;
+  const on=rail.querySelector('.chip.on'); if(!on) return;
+  const rr=rail.getBoundingClientRect(), cr=on.getBoundingClientRect();
+  if(!rr.width) return;
+  const delta=(cr.left-rr.left)-(rr.width-cr.width)/2;
+  if(Math.abs(delta)<2) return;
+  const target=rail.scrollLeft+delta;
+  try{ rail.scrollTo({left:target,behavior:'smooth'}); }catch(e){ rail.scrollLeft=target; }
+}
+function filterBarHTML(){
+  if(!state.area) return '';
+  return '<div class="wrap"><span class="flabel">فلتر</span>'
+   +'<button class="fchip" data-area="" aria-label="شيل فلتر المنطقة">'+esc(areaShort(state.area))
+   +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+}
 function render(){
   $('#rail').innerHTML=railHTML();
+  const fb=$('#fbar');
+  if(fb){ const fh=filterBarHTML(); fb.innerHTML=fh; fb.hidden=!fh; }
   const app=$('#app');
   if(state.view==='home') app.innerHTML=viewHome();
   else if(state.view==='cat') app.innerHTML=viewCat();
@@ -355,6 +406,7 @@ function render(){
   }).join('');
   lazyObserve();
   window.scrollTo(0,0);
+  scrollRail();
 }
 let LO=null;
 function lazyObserve(){
