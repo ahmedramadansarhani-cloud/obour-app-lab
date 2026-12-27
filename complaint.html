@@ -336,7 +336,7 @@ function drawPhotos(){
     +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>').join('');
   $('#upnote').textContent=S.photos.length? S.photos.length+' صورة — هتضيفها في المحادثة' : 'مفيش صور لحد دلوقتي';
 }
-$('#numlabel').textContent=WA_NUM;
+$('#numlabel').textContent='0'+WA_NUM.replace(/^20/,'');
 refresh(true);
 })();
 </script>
