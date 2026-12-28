@@ -82,6 +82,9 @@ body.static main{padding-top:12px;padding-bottom:10px}
   font-size:12px;font-weight:700;color:var(--ink2)}
 .seo-cats p{margin:12px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.8}
 
+/* مكان من غير واتساب: زرار الاتصال بعرض الصفحة بدل خانة فاضية جنبه */
+.sacts.solo{grid-template-columns:1fr}
+
 @media (min-width:760px){
   .scard{display:grid;grid-template-columns:400px 1fr;align-items:stretch}
   .sphoto img{height:100%;aspect-ratio:auto}
@@ -92,6 +95,7 @@ body.static main{padding-top:12px;padding-bottom:10px}
   .sbtn.main{grid-column:auto}
   .srows{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .scard.nopic{grid-template-columns:1fr}
+  .sacts.solo{grid-template-columns:repeat(2,1fr)}
 }
 
 /* مكان من غير صورة حقيقية: أيقونة القسم صغيرة جانب الاسم، مش صورة كبيرة (زي الموقع) */
