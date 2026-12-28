@@ -254,24 +254,18 @@ function resultsHTML(list,catKey){
   }
   return '<div class="plist">'+list.map(prow).join('')+'</div>';
 }
-function emergencyHTML(){
-  const n=[['122','شرطة'],['123','إسعاف'],['180','مطافي'],['121','كهرباء'],['125','مياه'],['129','غاز']];
-  return '<section class="sec" style="margin-top:0"><div class="sec-h"><h2>أرقام مهمة</h2><span>خدمات حكومية</span></div>'
-   +'<div class="emg">'+n.map(x=>'<a href="tel:'+x[0]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span></a>').join('')+'</div></section>';
-}
 function emptyHTML(k){
-  const emg=(k==='gov')?emergencyHTML():'';
   const nm=LABEL[k]||'';
   const total=P.filter(p=>p.c===k).length;
   if(state.area&&total){
-    return emg+'<div class="empty-box" style="margin-top:'+(emg?'14px':'0')+'">'
+    return '<div class="empty-box" style="margin-top:0">'
      +'<img src="'+icat(k)+'" alt="">'
      +'<h3>مفيش '+esc(nm)+' في '+esc(areaShort(state.area))+'</h3>'
      +'<p>فيه '+total+' '+esc(nm)+' في العبور، بس مفيش ولا واحد منهم في '+esc(areaShort(state.area))+'. شوف كل العبور أو اختار منطقة تانية.</p>'
      +'<button class="btn" data-area="">شوف كل العبور</button>'
      +'</div>';
   }
-  return emg+'<div class="empty-box" style="margin-top:'+(emg?'14px':'0')+'">'
+  return '<div class="empty-box" style="margin-top:0">'
    +'<img src="'+icat(k)+'" alt="">'
    +'<h3>لسه بنجمع '+esc(nm)+'</h3>'
    +'<p>'+(state.area?'مفيش '+esc(nm)+' مسجّلين في '+esc(areaShort(state.area))+' ولا في العبور كلها لحد دلوقتي.':'مفيش أماكن مسجّلة هنا لحد دلوقتي.')+' لو تعرف مكان كويس في العبور، ابعتهولنا بالاسم والرقم وهنضيفه.</p>'
