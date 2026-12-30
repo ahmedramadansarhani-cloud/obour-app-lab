@@ -32,7 +32,7 @@ function baseURL(){return location.pathname+location.search;}
 const storeSaved=()=>localStorage.setItem('ob_saved',JSON.stringify([...saved]));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
-const icat=k=>'img/cat/'+(ICON[k]||'market')+'.webp';
+const icat=k=>'img/cat/'+k+'.webp';
 /* مكان من غير صورة حقيقية: بنعرض أيقونة القسم صغيرة جانب الاسم، مش صورة كبيرة مكبّرة */
 const CATPIC=/^img\/cat\//;
 /* صور مش بتاعة المكان: أوضة نوم على مستشفى التعافي، وصورة سيتي ماركت الظهير نفسها مكررة على المجد */

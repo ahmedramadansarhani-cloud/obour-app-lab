@@ -1,26 +1,7 @@
-/* flat icons everywhere; bread tile photo fills the card */
+/* صور حقيقية مقطوعة لكل قسم: من غير ظل ومن غير إطار، الصورة واقفة لوحدها في النص */
 .cat img{ filter:none !important; }
-.cat[href="#/c/bread"]{
-  position:relative; overflow:hidden; background:#1a1a1a;
-  display:flex; flex-direction:column; justify-content:flex-end;
-  box-shadow:none !important;
-}
-.cat[href="#/c/bread"] img{
-  position:absolute; inset:0; width:100% !important; height:100% !important;
-  object-fit:cover; filter:none !important; box-shadow:none !important;
-}
-.cat[href="#/c/bread"]::after{
-  content:""; position:absolute; inset:0; z-index:1;
-  background:linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.30) 26%, rgba(0,0,0,0) 48%);
-}
-.cat[href="#/c/bread"] b, .cat[href="#/c/bread"] i{
-  position:relative; z-index:2; color:#fff !important;
-  text-shadow:none !important; margin:0;
-}
-/* الاسم أكبر ١٠٪ من حجمه الأصلي (11.5px) والعدد أصغر منه */
-.cat[href="#/c/bread"] b{ min-height:0 !important; line-height:1.2; font-size:12.6px !important; }
-.cat[href="#/c/bread"] i{ font-size:9px !important; opacity:.85; margin-top:1px; }
+.cat img{ width:52px !important; height:52px !important; object-fit:contain !important; }
+.cat.empty img{ filter:none !important; opacity:.5; }
 @media (min-width:560px){
-  .cat[href="#/c/bread"] b{ font-size:14.3px !important; }
-  .cat[href="#/c/bread"] i{ font-size:10px !important; }
+  .cat img{ width:60px !important; height:60px !important; }
 }
