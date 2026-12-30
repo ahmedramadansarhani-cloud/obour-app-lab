@@ -1,6 +1,6 @@
 /* صور حقيقية مقطوعة لكل قسم: من غير ظل ومن غير إطار، الصورة واقفة لوحدها في النص */
 .cat img{ filter:none !important; }
-.cat img{ width:52px !important; height:52px !important; object-fit:contain !important; }
+.cat img{ width:52px !important; height:52px !important; object-fit:contain !important; mix-blend-mode:multiply !important; }
 .cat.empty img{ filter:none !important; opacity:.5; }
 @media (min-width:560px){
   .cat img{ width:60px !important; height:60px !important; }
