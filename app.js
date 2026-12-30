@@ -206,11 +206,11 @@ function heroHTML(){
   const qs=[['all','كل الأقسام','all','#/c/all']].concat(['pharmacy','bread','meat','market','clinic','coffee'].map(k=>[k,LABEL[k],k,'#/c/'+k]));
   return '<section class="topx">'
    +'<div class="xrow">'
-   +'<form class="xsearch" id="hsearch">'+XMAG+'<input type="search" id="hq" placeholder="بتدور على إيه؟ صيدلية، مخبز، جزار..."></form>'
+   +'<form class="xsearch" id="hsearch">'+XMAG+'<input type="search" id="hq" placeholder="بتدور على إيه؟"></form>'
    +'<button class="xfilt" type="button" aria-label="فلاتر">'+XFILT+'</button>'
    +'</div>'
    +'<div class="xchips">'+qs.map((q,i)=>'<button class="xchip'+(i===0?' on':'')+'" data-go="'+q[3]+'">'+XSVG[q[2]]+esc(q[1])+'</button>').join('')+'</div>'
-   +'<div class="xbanner" aria-hidden="true"></div>'
+   +'<div class="xbanner">مكان البانر</div>'
    +'</section>';
 }
 function rowHTML(title,sub,list,more){
