@@ -340,3 +340,26 @@ img.mark,img.mark.fit{background:transparent!important;background-image:none!imp
 #btnSearch{border-radius:50%;color:#8E8E93}
 #btnSaved svg{width:20px;height:20px;display:block}
 #btnSearch svg{width:19px;height:19px;stroke-width:1.8;display:block}
+
+/* ---------- أول الصفحة: بحث + فلاتر + شرائح + مكان البانر ---------- */
+.topx{margin-top:14px}
+.xrow{display:flex;align-items:center;gap:10px}
+.xsearch{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:46px;background:#fff;
+  border:1px solid #EFEFF1;border-radius:999px;padding:0 16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px -8px rgba(16,24,40,.10)}
+.xsearch svg{width:19px;height:19px;color:#8E8E93;flex:0 0 auto}
+.xsearch input{flex:1;min-width:0;border:0;background:none;outline:none;font-family:inherit;
+  font-weight:600;font-size:14px;color:var(--ink);padding:0;height:100%}
+.xsearch input::placeholder{color:#B3B6BC}
+.xfilt{flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid #EFEFF1;
+  box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px -8px rgba(16,24,40,.10);
+  display:grid;place-items:center;color:var(--o);padding:0;cursor:pointer}
+.xfilt svg{width:20px;height:20px}
+.xchips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}
+.xchips::-webkit-scrollbar{display:none}
+.xchip{flex:0 0 auto;height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;
+  border-radius:999px;background:#fff;border:1px solid #EFEFF1;color:var(--ink2);
+  font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
+.xchip svg{width:14px;height:14px;flex:0 0 auto}
+.xchip.on{background:var(--o);border-color:var(--o);color:#fff;box-shadow:0 6px 14px -6px rgba(255,77,25,.45)}
+.xbanner{height:180px;border-radius:20px;background:#F4F4F6}
