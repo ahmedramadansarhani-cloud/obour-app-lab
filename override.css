@@ -1,7 +1,8 @@
-/* صور حقيقية مقطوعة لكل قسم: من غير ظل ومن غير إطار، الصورة واقفة لوحدها في النص */
-.cat img{ filter:none !important; }
-.cat img{ width:52px !important; height:52px !important; object-fit:contain !important; mix-blend-mode:multiply !important; }
-.cat.empty img{ filter:none !important; opacity:.5; }
+/* صور حقيقية لكل قسم: مربع رمادي فاتح موحّد والمنتج جواه، من غير ظل ولا إطار */
+.cat .ctile{ width:64px; height:64px; border-radius:16px; background:#f4f4f4; display:flex; align-items:center; justify-content:center; overflow:hidden; margin:0 auto 6px; }
+.cat .ctile img{ width:48px !important; height:48px !important; object-fit:contain !important; filter:none !important; mix-blend-mode:multiply; }
+.cat.empty .ctile img{ opacity:.45; }
 @media (min-width:560px){
-  .cat img{ width:60px !important; height:60px !important; }
+  .cat .ctile{ width:72px; height:72px; border-radius:18px; }
+  .cat .ctile img{ width:54px !important; height:54px !important; }
 }

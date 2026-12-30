@@ -32,7 +32,7 @@ function baseURL(){return location.pathname+location.search;}
 const storeSaved=()=>localStorage.setItem('ob_saved',JSON.stringify([...saved]));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
-const icat=k=>'img/cat/'+k+'.webp?v=6';
+const icat=k=>'img/cat/'+k+'.webp?v=7';
 /* مكان من غير صورة حقيقية: بنعرض أيقونة القسم صغيرة جانب الاسم، مش صورة كبيرة مكبّرة */
 const CATPIC=/^img\/cat\//;
 /* صور مش بتاعة المكان: أوضة نوم على مستشفى التعافي، وصورة سيتي ماركت الظهير نفسها مكررة على المجد */
@@ -189,7 +189,7 @@ function catsHTML(){
   return CATS.map(c=>{const n=CNT[c[0]]||0;
     return '<a class="cat '+(n?'':'empty')+'" href="#/c/'+c[0]+'">'
       +(n?'':'<span class="badge">ابعت</span>')
-      +'<img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"><b>'+esc(c[1])+'</b><i>'+(n?n+' مكان':'فاضي')+'</i></a>';}).join('');
+      +'<span class="ctile"><img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"></span><b>'+esc(c[1])+'</b><i>'+(n?n+' مكان':'فاضي')+'</i></a>';}).join('');
 }
 function heroHTML(){
   return '<section class="hero"><div class="hero-in"><div class="hero-txt">'
