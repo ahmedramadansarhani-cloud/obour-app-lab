@@ -102,7 +102,7 @@ main{padding:14px 0 10px}
 <body>
 <header class="topbar"><div class="wrap">
   <button class="back" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-  <div class="ttl"><b id="ttl">الأقسام</b><i id="sub">١٤ قسم رئيسي · ٥٤ فرعي</i></div>
+  <div class="ttl"><b id="ttl">الأقسام</b><i id="sub">14 قسم رئيسي · 54 فرعي</i></div>
   <a class="home" href="index.html" aria-label="دكاكنة العبور"><img src="img/logo-mark.webp" alt="دكاكنة العبور" height="26"></a>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
@@ -114,8 +114,8 @@ var SUBS = {}, MAINS = {};
 TREE.forEach(function(m){ MAINS[m.k]=m; m.s.forEach(function(s){ SUBS[s.k]={k:s.k,n:s.n,m:m.k,mn:m.n}; }); });
 var COUNT = {}; Object.keys(MAP).forEach(function(id){ var s=MAP[id]; COUNT[s]=(COUNT[s]||0)+1; });
 function mcount(mk){ return MAINS[mk].s.reduce(function(t,s){ return t+(COUNT[s.k]||0); },0); }
-var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-function num(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
+function num(n){ return String(n); }
+function rate(r){ var v=Math.round(r*10)/10; return (v%1===0)? v.toFixed(1) : String(v); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function phone(p){ return p ? '<a class="pbtn call" href="tel:'+esc(p)+'" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.2l1.5 3.7-1.8 1.3a11 11 0 005 5l1.3-1.8 3.7 1.5v2.2a2 2 0 01-2.2 2A15.5 15.5 0 014.6 5.7a2 2 0 012-2.2z"/></svg></a>' : ''; }
 function maplink(p){ return p ? '<a class="pbtn map" href="'+esc(p)+'" target="_blank" rel="noopener" aria-label="الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-10.4A6.5 6.5 0 0112 4a6.5 6.5 0 016.5 6.6C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg></a>' : ''; }
@@ -123,7 +123,7 @@ function glyph(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 
 function viewRoot(){
   document.getElementById('ttl').textContent='الأقسام';
-  document.getElementById('sub').textContent='١٤ قسم رئيسي · ٥٤ فرعي';
+  document.getElementById('sub').textContent='14 قسم رئيسي · 54 فرعي';
   var total = Object.keys(MAP).length;
   var h = '<p class="lead"><b>'+num(TREE.length)+' قسم رئيسي</b>، تحتهم <b>'+num(54)+' قسم فرعي</b> و<b>'+num(total)+' مكان</b> مسجّل. دوس على القسم تشوف فروعه، وبعدين الأماكن اللي تحته.</p>';
   h += '<div class="mgrid">';
@@ -170,7 +170,7 @@ function viewSub(sk){
     var p = P[id]; if(!p) return;
     var inner = '<span class="pth">'+(p.img?'<img src="'+esc(p.img)+'" alt="" loading="lazy">':'')+'</span>'+
       '<span class="pbd"><b>'+esc(p.n)+'</b><span class="pmeta">'+esc(p.a)+
-      (p.r?' · <span class="st">★ '+num(p.r)+'</span>':'')+'</span></span>';
+      (p.r?' · <span class="st">★ '+rate(p.r)+'</span>':'')+'</span></span>';
     var link = p.pg ? '<a class="plink" href="m-'+id+'.html">'+inner+'</a>'
                     : '<span class="plink">'+inner+'</span>';
     h += '<div class="prow">'+link+'<span class="pact">'+phone(p.ph)+maplink(p.m)+'</span></div>';
