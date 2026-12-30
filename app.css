@@ -330,3 +330,13 @@ img.fit{object-fit:contain !important;background:#f7f7f8}
 
 /* اللوجو على خلفية الصفحة مباشرة: من غير أي بوكس ولا ظل ولا إطار */
 img.mark,img.mark.fit{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
+
+/* أزرار الهيدر: قلب ممتلئ بتدرج + عدسة رفيعة */
+.acts{gap:10px}
+#btnSaved,#btnSearch{width:44px;height:44px;min-width:44px;min-height:44px;background:#fff;
+  border:1px solid rgba(16,24,40,.045);display:grid;place-items:center;padding:0;
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 20px -10px rgba(16,24,40,.18)}
+#btnSaved{border-radius:14px}
+#btnSearch{border-radius:50%;color:#8E8E93}
+#btnSaved svg{width:20px;height:20px;display:block}
+#btnSearch svg{width:19px;height:19px;stroke-width:1.8;display:block}
