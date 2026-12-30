@@ -191,20 +191,27 @@ function catsHTML(){
       +(n?'':'<span class="badge">ابعت</span>')
       +'<span class="ctile"><img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"></span><b>'+esc(c[1])+'</b></a>';}).join('');
 }
+const XSVG={
+ all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+ pharmacy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></svg>',
+ bread:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.2C4 7.9 5.8 6.5 8.3 6.5h7.4c2.5 0 4.3 1.4 4.3 3.7 0 1.2-.7 1.8-.7 1.8V19H4.7v-7s-.7-.6-.7-1.8z"/></svg>',
+ meat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 4.6a5.4 5.4 0 00-5 7.4L4.4 17.4 6.6 19.6l5.4-5.4a5.4 5.4 0 002.8-9.6z"/></svg>',
+ market:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.4 9.2a2 2 0 01-2 1.8H7.4a2 2 0 01-2-1.8L4 9z"/><path d="M9 9l3-5 3 5"/></svg>',
+ clinic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+ coffee:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5.5a5.5 5.5 0 01-5.5 5.5A5.5 5.5 0 015 13.5V8z"/><path d="M16 9.5h2a2.5 2.5 0 010 5h-2"/></svg>'
+};
+const XMAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const XFILT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 4v4.5M8 15.5V20M16 4v9.5M16 18v2"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="15.5" r="2.2"/></svg>';
 function heroHTML(){
-  return '<section class="hero"><div class="hero-in"><div class="hero-txt">'
-   +'<h1>كل العبور <span>في إيدك</span></h1>'
-   +'<p>'+P.length+' مكان حقيقي في '+AREAS.length+' منطقة — سوبر ماركت، مخبز، دكتور، صيدلية، جزار ومطعم. اختار منطقتك واعرف اللي جنبك.</p>'
-   +'<form class="searchbar" id="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
-   +'<input type="search" placeholder="بتدور على إيه؟ صيدلية، مخبز، جزار..." id="hq"><button class="go" type="submit">دوّر</button></form>'
-   +'<div class="quick">'
-   +['pharmacy','bread','meat','market','clinic','coffee'].map(k=>'<button data-go="#/c/'+k+'">'+LABEL[k]+'</button>').join('')
-   +'</div></div>'
-   +'<div class="hero-side">'
-   +'<div class="stat"><b>'+P.length+'</b><span>مكان مسجّل بأرقامه وصوره</span></div>'
-   +'<div class="stat"><b>'+CATS.length+'</b><span>قسم خدمة من سوبر ماركت لورشة</span></div>'
-   +'<div class="stat"><b>'+AREAS.length+'</b><span>منطقة في العبور والعبور الجديدة</span></div>'
-   +'</div></div></section>';
+  const qs=[['all','كل الأقسام','all','#/c/all']].concat(['pharmacy','bread','meat','market','clinic','coffee'].map(k=>[k,LABEL[k],k,'#/c/'+k]));
+  return '<section class="topx">'
+   +'<div class="xrow">'
+   +'<form class="xsearch" id="hsearch">'+XMAG+'<input type="search" id="hq" placeholder="بتدور على إيه؟ صيدلية، مخبز، جزار..."></form>'
+   +'<button class="xfilt" type="button" aria-label="فلاتر">'+XFILT+'</button>'
+   +'</div>'
+   +'<div class="xchips">'+qs.map((q,i)=>'<button class="xchip'+(i===0?' on':'')+'" data-go="'+q[3]+'">'+XSVG[q[2]]+esc(q[1])+'</button>').join('')+'</div>'
+   +'<div class="xbanner" aria-hidden="true"></div>'
+   +'</section>';
 }
 function rowHTML(title,sub,list,more){
   if(!list.length) return '';
