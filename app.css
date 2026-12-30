@@ -327,3 +327,6 @@ img.fit{object-fit:contain !important;background:#f7f7f8}
   border-radius:16px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:800}
 .nonum svg{width:19px;height:19px;stroke-width:2;color:var(--o);flex:0 0 auto}
 .nonum span{line-height:1.35}
+
+/* اللوجو على خلفية الصفحة مباشرة: من غير أي بوكس ولا ظل ولا إطار */
+img.mark,img.mark.fit{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
