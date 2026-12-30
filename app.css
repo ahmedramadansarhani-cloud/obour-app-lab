@@ -340,3 +340,9 @@ img.mark,img.mark.fit{background:transparent!important;background-image:none!imp
 #btnSearch{border-radius:50%;color:#8E8E93}
 #btnSaved svg{width:20px;height:20px;display:block}
 #btnSearch svg{width:19px;height:19px;stroke-width:1.8;display:block}
+
+/* بانر أول الصفحة: بعرض الشاشة كامل، والارتفاع من نسبة الصورة */
+html{overflow-x:clip}
+.hban{width:100vw;margin:14px calc(50% - 50vw) 0}
+.hban img{display:block;width:100%;height:auto}
+.hsearchbox{padding:0 0 2px}
