@@ -189,7 +189,7 @@ function catsHTML(){
   return CATS.map(c=>{const n=CNT[c[0]]||0;
     return '<a class="cat '+(n?'':'empty')+'" href="#/c/'+c[0]+'">'
       +(n?'':'<span class="badge">ابعت</span>')
-      +'<span class="ctile"><img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"></span><b>'+esc(c[1])+'</b><i>'+(n?n+' مكان':'فاضي')+'</i></a>';}).join('');
+      +'<span class="ctile"><img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"></span><b>'+esc(c[1])+'</b></a>';}).join('');
 }
 function heroHTML(){
   return '<section class="hero"><div class="hero-in"><div class="hero-txt">'
