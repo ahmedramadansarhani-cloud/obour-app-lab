@@ -216,8 +216,7 @@ function viewHome(){
   const near=all.filter(p=>p.d>0).sort((a,b)=>a.d-b.d).slice(0,10);
   const fresh=all.filter(isNew).slice(0,10);
   const top=all.filter(p=>p.r&&parseFloat(p.r)>=4.4).sort((a,b)=>parseFloat(b.r)-parseFloat(a.r)).slice(0,10);
-  let h='<div class="hban"><img src="img/banner-top.jpg" alt="دكاكنة العبور — كل محلات وخدمات العبور بين إيديك"></div>'
-   +'<section class="hsearchbox">'
+  let h='<section class="hsearchbox">'
    +'<form class="searchbar" id="hsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
    +'<input type="search" placeholder="بتدور على إيه؟ صيدلية، مخبز، جزار..." id="hq"><button class="go" type="submit">دوّر</button></form>'
    +'<div class="quick">'
@@ -397,6 +396,8 @@ function render(){
   $('#rail').innerHTML=railHTML();
   const fb=$('#fbar');
   if(fb){ const fh=filterBarHTML(); fb.innerHTML=fh; fb.hidden=!fh; }
+  const tb=$('#topbanner');
+  if(tb) tb.innerHTML = state.view==='home' ? '<div class="hban"><img src="img/banner-top.jpg" alt="دكاكنة العبور — كل محلات وخدمات العبور بين إيديك"></div>' : '';
   const app=$('#app');
   if(state.view==='home') app.innerHTML=viewHome();
   else if(state.view==='cat') app.innerHTML=viewCat();
