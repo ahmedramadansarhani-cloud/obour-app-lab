@@ -1,7 +1,7 @@
 /* كروت الأقسام زي المرجع: مربع رمادي فاتح ١:١، الصورة جواه في النص، والاسم تحت من بره، من غير عدد */
 /* كل المقاسات نسبة من عرض المربع نفسه، مقيسة من صورة المرجع:
    المسافة الأفقية ٨.٧٪ · من أول الصورة لأول اللي تحتها ١.٥٤× · الحواف ٩.٤٪ · الخط ١٦.٣٪ بارتفاع سطر ١.١١
-   المسافة تحت المربع ١٠٪ · المسافة بعد الاسم ٨.١٪ · الصورة ٨٥٪ زي ما هي */
+   المسافة تحت المربع ١٠٪ · المسافة بعد الاسم ٨.١٪ · الصورة ١٠٠٪ cover على الحواف */
 .cats{ grid-template-columns:repeat(4,1fr) !important;
   gap:0 2.0418% !important;
   background:#fff !important; border-radius:22px; padding:14px 12px;
@@ -17,7 +17,8 @@
   display:flex; align-items:center; justify-content:center; margin:0 !important;
 }
 .cat .ctile img{
-  width:85% !important; height:85% !important; object-fit:contain !important;
+  width:100% !important; height:100% !important; object-fit:cover !important;
+  object-position:center !important;
   filter:none !important; mix-blend-mode:multiply;
 }
 .cat b{
