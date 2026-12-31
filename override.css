@@ -49,3 +49,7 @@
 .hsearch-f svg{width:19px;height:19px;flex:0 0 auto;stroke-width:1.7;opacity:.85}
 .hsearch-f .ph{font-size:14px;font-weight:600;color:#8e8e93;line-height:1}
 .hsearch-f:active{background:#fafafa}
+
+/* خلفية الموقع بيضا في كل الصفحات */
+:root{--bg:#ffffff}
+body,body.static{background:#fff !important}
