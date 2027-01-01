@@ -2,44 +2,6 @@
 /* كل المقاسات نسبة من عرض المربع نفسه، مقيسة من صورة المرجع:
    المسافة الأفقية ٨.٧٪ · من أول الصورة لأول اللي تحتها ١.٥٤× · الحواف ٩.٤٪ · الخط ١٦.٣٪ بارتفاع سطر ١.١١
    المسافة تحت المربع ١٠٪ · المسافة بعد الاسم ٨.١٪ · الصورة ١٠٠٪ cover على الحواف */
-.cats{ grid-template-columns:repeat(4,1fr) !important;
-  gap:0 2.0418% !important;
-  background:#fff !important; border-radius:22px; padding:14px 12px;
-  container-type:inline-size; }
-.cat{
-  background:none !important; border:0 !important; box-shadow:none !important;
-  padding:0 0 8.1% 0 !important; gap:0 !important; border-radius:0 !important;
-  display:flex !important; flex-direction:column; align-items:center;
-}
-.cat .ctile{
-  width:100% !important; height:auto !important; aspect-ratio:1/1;
-  border-radius:9.4%; background:#f4f4f5; overflow:hidden;
-  display:flex; align-items:center; justify-content:center; margin:0 !important;
-}
-.cat .ctile img{
-  width:100% !important; height:100% !important; object-fit:cover !important;
-  object-position:center !important;
-  filter:none !important; mix-blend-mode:multiply;
-}
-.cat b{
-  font-size:12.8px !important; font-weight:700; color:#17181a;
-  text-align:center; line-height:1.11; letter-spacing:0;
-  min-height:0 !important; height:2.22em; overflow:visible; display:block; padding:0 1px;
-  margin-top:10% !important;
-}
-@supports (width:1cqw){
-  .cat b{ font-size:3.83cqw !important; }
-}
-.cat i{ display:none !important; }
-.cat.empty .ctile img{ opacity:.45; }
-.cat .badge{ top:8px; inset-inline-start:8px; }
-@media (min-width:560px){
-  .cats{ grid-template-columns:repeat(6,1fr) !important; gap:0 1.3519% !important; }
-  @supports (width:1cqw){
-    .cat b{ font-size:2.532cqw !important; }
-  }
-}
-
 /* شريط البحث فوق البانر — بيفتح نفس شاشة البحث بتاعة تاب «بحث» */
 .hsearch{padding:0 0 12px}
 .hsearch-f{display:flex;align-items:center;gap:9px;width:100%;height:48px;
