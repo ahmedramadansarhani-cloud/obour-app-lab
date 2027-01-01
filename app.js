@@ -200,7 +200,10 @@ function mainTile(m){
   return MAINSVG[m.k]||'';
 }
 function catsHTML(){
-  return TAX.map(m=>'<a class="tcard '+(m.c?'':'empty')+'" href="#/t/'+m.k+'"><span class="tile">'+mainTile(m)+'</span><b>'+esc(m.n)+'</b><i>'+(m.c?m.c+' مكان':'لسه')+'</i></a>').join('');
+  return CATS.map(c=>{const n=CNT[c[0]]||0;
+    return '<a class="cat '+(n?'':'empty')+'" href="#/c/'+c[0]+'">'
+      +(n?'':'<span class="badge">ابعت</span>')
+      +'<span class="ctile"><img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"></span><b>'+esc(c[1])+'</b></a>';}).join('');
 }
 function viewTree(){
   const m=TAX.find(x=>x.k===state.tree);
@@ -250,7 +253,7 @@ function viewHome(){
   /* [معلّق بأمر أحمد - كارت «عندك شكوى؟» - الكود والبيانات زي ما هي، مش ممسوحة. للرجوع: شيل علامات التعليق من السطرين دول]
   h+='<a class="cmpb" href="complaint.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v5M12 17.5v.1"/><path d="M10.3 4.2L2.9 17.1A2 2 0 004.6 20h14.8a2 2 0 001.7-2.9L13.7 4.2a2 2 0 00-3.4 0z"/></svg></span><span class="t"><b>عندك شكوى؟</b><i>اختار النوع والمكان، والشكوى تتبعت واتساب لجهاز مدينة العبور الجديدة</i></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>';
   */
-  h+='<section class="sec"><div class="sec-h"><h2>الأقسام</h2><span>'+TAX.length+' قسم</span></div><div class="tree">'+catsHTML()+'</div></section>';
+  h+='<section class="sec"><div class="sec-h"><h2>الأقسام</h2><span>'+CATS.length+' قسم</span></div><div class="cats">'+catsHTML()+'</div></section>';
   h+=rowHTML('الأقرب ليك','مرتب بالأقرب من البستان',near,'#/c/all');
   h+=rowHTML('جديد في المدينة','اتضاف الشهر ده',fresh,'#/c/all');
   h+=rowHTML('الناس بتقيّمها عالي','',top,'#/c/all');
