@@ -4,65 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>العبور أونلاين — أكبر مكان بيجمع العبور كلها</title>
-<meta name="description" content="العبور أونلاين — أكبر مكان بيجمع العبور كلها. دليل أماكن مدينة العبور والعبور الجديدة: سوبر ماركت، مخابز، صيدليات، عيادات، مطاعم، كافيهات، مغاسل، ورش، مواصلات وخدمات حكومية — بأرقامهم ومواقعهم.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://ahmedramadansarhani-cloud.github.io/obour-app-lab/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="العبور أونلاين">
-<meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="العبور أونلاين — أكبر مكان بيجمع العبور كلها">
-<meta property="og:description" content="دليل أماكن مدينة العبور والعبور الجديدة: سوبر ماركت، مخابز، صيدليات، عيادات، مطاعم، مغاسل، ورش وخدمات حكومية — بأرقامهم ومواقعهم.">
-<meta property="og:url" content="https://ahmedramadansarhani-cloud.github.io/obour-app-lab/">
-<meta property="og:image" content="https://ahmedramadansarhani-cloud.github.io/obour-app-lab/img/logo-mark.webp">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="apple-mobile-web-app-title" content="العبور أونلاين">
-<meta name="application-name" content="العبور أونلاين">
-<link rel="stylesheet" href="app.css?v=20270101c">
-<link rel="stylesheet" href="page.css?v=20261228b">
+<title>العبور الجديدة — دليل كل حاجة في المدينة</title>
+<meta name="description" content="العبور الجديدة كلها في إيدك: من العيش للدوا للصنايعية. أماكن وأرقام وتقييمات من جار لجار.">
+<link rel="icon" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Cairo;font-style:normal;font-weight:600 800;font-display:swap;src:url("fonts/cairo-0.woff2") format("woff2");unicode-range:U+600-6FF,U+750-77F,U+870-891,U+897-8E1,U+8E3-8FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Cairo;font-style:normal;font-weight:600 800;font-display:swap;src:url("fonts/cairo-2.woff2") format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --navy:#12233f; --navy2:#1c3358; --gold:#b0893f; --gold2:#c9a45c;
+  --ink:#12233f; --mut:#5d6b81; --line:#eae3d5; --soft:#faf7f0; --bg:#ffffff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:600;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-weight:700;border:0;background:none;cursor:pointer;color:inherit}
+h1,h2,h3{margin:0;line-height:1.3;font-weight:800}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 22px}
+
+/* ===== header ===== */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+.hdin{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.brand i{font-style:normal;font-size:11px;color:var(--mut)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font-size:14.5px;font-weight:700;color:var(--ink);opacity:.82;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{opacity:1;border-bottom-color:var(--gold)}
+
+/* ===== hero ===== */
+.hero{padding:46px 0 0}
+.eyebrow{margin:0 0 14px;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.2px}
+.hero h1{font-size:clamp(46px,8.4vw,112px);line-height:1.04;letter-spacing:-1.5px}
+.hero h1 span{color:var(--gold);display:block}
+.lead{margin:20px 0 28px;color:var(--mut);font-size:clamp(16px,2.1vw,22px);line-height:1.75;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font-size:17px;font-weight:800;padding:14px 32px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(18,35,63,.55);transition:background .2s,transform .2s}
+.cta:hover{background:var(--gold);transform:translateY(-1px)}
+.cta svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.heroimg{margin-top:36px;border-radius:30px;overflow:hidden;height:clamp(210px,31vw,470px);background:var(--soft);box-shadow:0 30px 60px -34px rgba(18,35,63,.45)}
+.heroimg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+
+/* ===== sections ===== */
+.sec{padding:52px 0 0}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:18px}
+.sechead h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px}
+.sechead .hint{font-size:13.5px;color:var(--mut);font-weight:600}
+
+/* categories strip */
+.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 20px;padding:4px 2px 12px}
+@media(max-width:1020px){.strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;gap:8px;scroll-snap-align:start}
+.chip .im{width:82px;height:82px;border-radius:24px;overflow:hidden;background:var(--soft);border:2.5px solid transparent;transition:border-color .18s,transform .18s}
+.chip img{width:100%;height:100%;object-fit:cover}
+.chip b{font-size:13.5px;font-weight:700;white-space:nowrap}
+.chip.on .im{border-color:var(--gold)}
+.chip:hover .im{transform:translateY(-2px)}
+.chip.all .im{display:grid;place-items:center;background:var(--navy);color:#fff;font-size:22px;font-weight:800}
+.chip.all.on .im{background:var(--gold)}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 10px 16px;cursor:pointer;transition:transform .18s,box-shadow .18s;text-align:right}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 44px -30px rgba(18,35,63,.5)}
+.card .ph{aspect-ratio:1/1;border-radius:17px;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .ph img{transform:scale(1.035)}
+.card h3{font-size:17.5px;margin:13px 5px 3px;line-height:1.45;letter-spacing:-.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.card .ln{font-size:12.5px;color:var(--mut);margin:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .rate{display:flex;align-items:center;gap:5px;margin:9px 5px 0;font-size:14px;font-weight:800}
+.card .rate svg{width:15px;height:15px;fill:var(--gold);flex:0 0 auto}
+.card .rate .cnt{color:var(--mut);font-weight:600;font-size:12px}
+.card .rate .nor{color:var(--mut);font-weight:600;font-size:12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 0;font-size:15px}
+
+/* footer */
+.ft{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut);font-size:13.5px}
+.ftin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ft b{color:var(--ink);font-size:15px}
+.ft nav{display:flex;gap:20px}
+.ft nav a{font-weight:700;color:var(--ink);opacity:.8}
+.ft nav a:hover{opacity:1}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:100;display:none}
+.sheet.open{display:block}
+.sheet .veil{position:absolute;inset:0;background:rgba(10,20,36,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet .panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:14px 14px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(10,20,36,.35)}
+@media(min-width:720px){.sheet .panel{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:28px;padding-bottom:22px}}
+.sheet .x{position:absolute;top:22px;left:22px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.18);z-index:2}
+.sheet .x svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}
+.sheet .big{width:100%;aspect-ratio:1/1;max-height:46vh;object-fit:cover;border-radius:20px;background:var(--soft)}
+.sheet h3{font-size:23px;margin:16px 6px 4px;letter-spacing:-.3px}
+.sheet .cat{display:inline-block;margin:4px 6px 0;background:var(--soft);border:1px solid var(--line);color:var(--gold);font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:999px}
+.sheet .rate{display:flex;align-items:center;gap:6px;margin:10px 6px 0;font-size:16px;font-weight:800}
+.sheet .rate svg{width:17px;height:17px;fill:var(--gold)}
+.sheet .rate .cnt{color:var(--mut);font-weight:600;font-size:13px}
+.sheet .ad{margin:12px 6px 0;font-size:14.5px;color:var(--ink);line-height:1.7}
+.sheet .note{margin:8px 6px 0;font-size:13.5px;color:var(--mut);line-height:1.7}
+.sheet .acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 6px 0}
+.sheet .acts a{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;padding:11px 20px;border-radius:999px;border:1.5px solid var(--navy)}
+.sheet .acts a.primary{background:var(--navy);color:#fff}
+.sheet .acts a.wa{border-color:var(--gold);color:var(--gold)}
+.sheet .acts a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* mobile */
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:760px){
+  .wrap{padding:0 14px}
+  .hdin{height:56px}
+  .brand b{font-size:16px}
+  .brand i{display:none}
+  .nav{gap:14px}
+  .nav a{font-size:12.5px}
+  .nav a:nth-child(3){display:none}
+  .hero{padding:26px 0 0}
+  .eyebrow{font-size:12px;margin-bottom:8px}
+  .hero h1{font-size:clamp(40px,12.6vw,60px);letter-spacing:-1px}
+  .lead{font-size:15px;margin:14px 0 20px;line-height:1.7}
+  .cta{font-size:15px;padding:12px 26px}
+  .heroimg{margin-top:22px;border-radius:22px;height:clamp(180px,52vw,260px)}
+  .sec{padding-top:34px}
+  .sechead{gap:10px;flex-wrap:wrap}
+  .sechead h2{font-size:21px;min-width:0}
+  .sechead .hint{font-size:11.5px}
+  .strip{gap:10px;margin:0 -14px;padding:4px 14px 10px}
+  .chip{width:78px}
+  .chip .im{width:66px;height:66px;border-radius:19px}
+  .chip b{font-size:11.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card{border-radius:18px;padding:7px 7px 11px}
+  .card .ph{border-radius:13px}
+  .card h3{font-size:13.5px;margin:8px 3px 2px;min-height:2.9em}
+  .card .ln{font-size:10.5px;margin:0 3px}
+  .card .rate{font-size:12px;margin:6px 3px 0;gap:4px}
+  .card .rate svg{width:12px;height:12px}
+  .card .rate .cnt{font-size:10px}
+  .card .rate .nor{font-size:10px}
+  .ft{margin-top:44px;padding:24px 0 32px}
+  .ftin{flex-direction:column;align-items:flex-start}
+}
+</style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#/">
-      <img class="mark" src="img/logo-mark.webp" width="36" height="36" alt="العبور أونلاين">
-      <span class="bt"><b>العبور أونلاين</b><i>أكبر مكان بيجمع العبور كلها</i></span>
+
+<header class="hd">
+  <div class="wrap hdin">
+    <a class="brand" href="#top">
+      <b>العبور الجديدة</b>
+      <i>دليل كل حاجة في المدينة</i>
     </a>
-    <nav class="topnav" id="topnav"></nav>
-    <div class="acts">
-      <button class="icon-btn" id="btnSearch" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-      <button class="icon-btn" id="btnSaved" aria-label="المحفوظات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.5 12 20 12 20z"/></svg></button>
-    </div>
+    <nav class="nav">
+      <a href="#cats">الأقسام</a>
+      <a href="#places">الأماكن</a>
+      <a href="#places" id="navTop">الأعلى تقييمًا</a>
+      <a href="#places" id="navNear">الأقرب ليك</a>
+    </nav>
   </div>
-  <div class="emgbar"><div class="emgrow">
-    <span class="emglbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v5M12 17.5v.1"/><path d="M10.3 4.2L2.9 17.1A2 2 0 004.6 20h14.8a2 2 0 001.7-2.9L13.7 4.2a2 2 0 00-3.4 0z"/></svg>طوارئ</span>
-    <a class="ec" href="tel:122" aria-label="اتصال بشرطة 122"><b>122</b><span>شرطة</span></a>
-    <a class="ec" href="tel:123" aria-label="اتصال بإسعاف 123"><b>123</b><span>إسعاف</span></a>
-    <a class="ec" href="tel:180" aria-label="اتصال بمطافي 180"><b>180</b><span>مطافي</span></a>
-    <a class="ec" href="tel:121" aria-label="اتصال بكهرباء 121"><b>121</b><span>كهرباء</span></a>
-    <a class="ec" href="tel:125" aria-label="اتصال بمياه 125"><b>125</b><span>مياه</span></a>
-    <a class="ec" href="tel:129" aria-label="اتصال بغاز 129"><b>129</b><span>غاز</span></a>
-    <a class="ec" href="tel:0244820902" aria-label="اتصال بجهاز المدينة 0244820902"><b>0244820902</b><span>جهاز المدينة</span></a>
-  </div></div>
-  <div class="arearail"><div class="rail" id="rail"></div></div>
-  <div class="filterbar" id="fbar" hidden></div>
 </header>
 
-<main><div class="wrap" id="app"></div></main>
-
-<footer class="seo-cats">
+<section class="hero" id="top">
   <div class="wrap">
-    <h2>الأقسام كلها</h2>
-    <div class="seo-links"><a href="c-market.html">سوبر ماركت</a><a href="c-bread.html">مخابز وحلواني</a><a href="c-pharmacy.html">صيدليات</a><a href="c-clinic.html">عيادات</a><a href="c-restaurants.html">مطاعم ومشويات</a><a href="c-coffee.html">كافيهات</a><a href="c-veg.html">خضار وفاكهة</a><a href="c-meat.html">لحوم ودواجن</a><a href="c-laundry.html">مغسلة</a><a href="c-workshops.html">ورش وصناعية</a><a href="c-transport.html">مواصلات ومشاوير</a><a href="c-school.html">مدارس وحضانات</a><a href="c-gym.html">جيم وملاعب</a><a href="c-home.html">أدوات منزلية</a><a href="c-gov.html">خدمات حكومية</a><a href="c-fuel.html">بنزين</a><a href="c-barber.html">حلاقة وتجميل</a><a href="c-gas.html">أنابيب وغاز</a><a href="c-tutoring.html">مدرسين ودروس</a><a href="c-electrician.html">كهربائي</a><a href="c-plumber.html">سباك</a></div>
-    <p>كل قسم فيه صفحة بأماكنه وأرقامهم وعناوينهم — دوس على أي مكان تشوف صورته وتليفونه وموقعه على الخريطة.</p>
+    <p class="eyebrow">دليل العبور الجديدة</p>
+    <h1>العبور الجديدة <span>كلها في إيدك</span></h1>
+    <p class="lead">من العيش للدوا للصنايعية.<br>أماكن وأرقام وتقييمات، من جار لجار.</p>
+    <a class="cta" href="#places">شوف الأماكن
+      <svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+  <div class="wrap">
+    <div class="heroimg"><img src="https://newobour.surge.sh/img/hero-bread2.jpg" alt="العيش البلدي في فرن العبور الجديدة" fetchpriority="high"></div>
+  </div>
+</section>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>الأقسام</h2>
+      <span class="hint">دوس على القسم تشوف أماكنه</span>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="sec" id="places">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="plTitle">أماكن العبور الجديدة</h2>
+      <span class="hint" id="plCount"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap ftin">
+    <div><b>العبور الجديدة</b> — دليل كل حاجة في المدينة · من جار لجار</div>
+    <nav>
+      <a href="#cats">الأقسام</a>
+      <a href="#places">الأماكن</a>
+      <a href="#top">فوق</a>
+    </nav>
   </div>
 </footer>
-<nav class="bottomnav"><div class="inner" id="bnav"></div></nav>
-<div class="sheet" id="sheet"><div class="veil"></div><div class="panel" id="panel"></div></div>
-<script src="data.js?v=20270101c"></script>
-<script src="app.js?v=20270101c"></script>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" id="veil"></div>
+  <div class="panel" id="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<script id="data" type="application/json">{"cats": [{"k": "سوبر ماركت وبقالة", "n": "سوبر ماركت", "img": "https://newobour.surge.sh/img/cat/sm.webp?v=6", "count": 21}, {"k": "صيدليات", "n": "صيدليات", "img": "https://newobour.surge.sh/img/cat/ph.webp?v=6", "count": 6}, {"k": "مخابز وحلواني", "n": "مخابز", "img": "https://newobour.surge.sh/img/cat/bk.webp?v=6", "count": 3}, {"k": "عيادات ومستشفيات", "n": "عيادات", "img": "https://newobour.surge.sh/img/cat/cl.webp?v=6", "count": 9}, {"k": "خضار", "n": "خضار", "img": "https://newobour.surge.sh/img/cat/veg.webp?v=6", "count": 3}, {"k": "مطاعم وكافيهات", "n": "مطاعم", "img": "https://newobour.surge.sh/img/cat/rs.webp?v=6", "count": 17}, {"k": "مدارس وحضانات", "n": "مدارس", "img": "https://newobour.surge.sh/img/cat/sc.webp?v=6", "count": 4}, {"k": "محلات ولوازم", "n": "محلات", "img": "https://newobour.surge.sh/img/cat/sh.webp?v=6", "count": 11}, {"k": "صالونات ومكوجي", "n": "صالونات", "img": "https://newobour.surge.sh/img/cat/sl.webp?v=6", "count": 5}, {"k": "جيم وملاعب", "n": "جيم", "img": "https://newobour.surge.sh/img/cat/gym.webp?v=6", "count": 3}, {"k": "بنزينة", "n": "بنزينة", "img": "https://newobour.surge.sh/img/cat/gs.webp?v=6", "count": 2}, {"k": "مغسلة", "n": "مغسلة", "img": "https://newobour.surge.sh/img/cat/ld.webp?v=6", "count": 0}, {"k": "بريد", "n": "بريد", "img": "https://newobour.surge.sh/img/cat/po.webp?v=6", "count": 0}], "places": [{"id": "p105", "n": "مطعم أمير بيروت", "c": "مطاعم وكافيهات", "ad": "شارع 10 – حي عرابي", "a": "", "r": 4.2, "rv": 689, "img": "https://newobour.surge.sh/img/sq/p105.webp", "ph": "01027043330", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Amir+Beirut+%D9%85%D8%B7%D8%B9%D9%85+%D8%A3%D9%85%D9%8A%D8%B1+%D8%A8%D9%8A%D8%B1%D9%88%D8%AA&query_place_id=ChIJazmD6x4FWBQRUUiEilFe6x0", "oh": "الأحد: 10:00 ص – 2:00 ص\nالاثنين: 10:00 ص – 2:00 ص\nالثلاثاء: 10:00 ص – 2:00 ص\nالأربعاء: 10:00 ص – 2:00 ص\nالخميس: 10:00 ص – 3:00 ص\nالجمعة: 10:00 ص – 3:00 ص\nالسبت: 10:00 ص – 2:00 ص", "note": "", "d": 1993, "ready": "كامل", "seen": "", "lat": 30.2533582, "lng": 31.5016061}, {"id": "p113", "n": "بنزينة وطنية", "c": "بنزينة", "ad": "حي عرابي", "a": "", "r": 3.9, "rv": 378, "img": "https://newobour.surge.sh/img/sq/p113.webp", "ph": "012 24454584", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%86%D8%B2%D9%8A%D9%86%D8%A9+%D9%88%D8%B7%D9%86%D9%8A%D9%87&query_place_id=ChIJE_bq3ooFWBQRV6UvvOBpFvo", "oh": "", "note": "", "d": 1943, "ready": "كامل", "seen": "", "lat": 30.2540015, "lng": 31.50090209999999}, {"id": "p90", "n": "مول الحرية معمار الإشراف", "c": "محلات ولوازم", "ad": "مول الحرية معمار الإشراف حي الحرية", "a": "", "r": 4.3, "rv": 364, "img": "https://newobour.surge.sh/img/sq/p90.webp", "ph": "01090200070", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D9%84+%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9+%D9%85%D8%B9%D9%85%D8%A7%D8%B1+%D8%A7%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81&query_place_id=ChIJEdCVwy0FWBQRfBYB4Ch6uGM", "oh": "مفتوح 24 ساعة", "note": "", "d": 466, "ready": "كامل", "seen": "", "lat": 30.2730601, "lng": 31.5108567}, {"id": "p93", "n": "كافيه مملكة", "c": "مطاعم وكافيهات", "ad": "جمعية أحمد عرابي – عرابي", "a": "", "r": 4.1, "rv": 222, "img": "https://newobour.surge.sh/img/sq/p93.webp", "ph": "01098083555", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Mamlka+cafe&query_place_id=ChIJE8B2YBcFWBQRH-ye32mwLlE", "oh": "مفتوح 24 ساعة", "note": "", "d": 2162, "ready": "كامل", "seen": "", "lat": 30.2513698, "lng": 31.5044554}, {"id": "p65", "n": "جراند ماركت", "c": "سوبر ماركت وبقالة", "ad": "الظهير الصحراوي", "a": "", "r": 3.8, "rv": 201, "img": "https://newobour.surge.sh/img/sq/p65.webp", "ph": "01098116040", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%AC%D8%B1%D8%A7%D9%86%D8%AF+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJvfEz1Y4FWBQRulKvmUg_vag", "oh": "مفتوح 24 ساعة", "note": "", "d": 464, "ready": "كامل", "seen": "", "lat": 30.277677, "lng": 31.5248457}, {"id": "p54", "n": "بترومين", "c": "بنزينة", "ad": "المجد", "a": "", "r": 4.2, "rv": 145, "img": "https://newobour.surge.sh/img/sq/p54.webp", "ph": "010 01318697", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Petromin&query_place_id=ChIJq64eDvcFWBQRE4vCNG1YGF0", "oh": "24 ساعة", "note": "", "d": 292, "ready": "كامل", "seen": "", "lat": 30.2758702, "lng": 31.5281187}, {"id": "p111", "n": "سوبر ماركت آل سعودي", "c": "سوبر ماركت وبقالة", "ad": "كريتف مول – حي عرابي", "a": "", "r": 4.0, "rv": 140, "img": "https://newobour.surge.sh/img/sq/p111.webp", "ph": "01090439719", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D8%A8%D8%B1+%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%A7%D9%84+%D8%B3%D8%B9%D9%88%D8%AF+%D9%8A&query_place_id=ChIJ2wjUktYFWBQR60p6NiqU08M", "oh": "مفتوح 24 ساعة", "note": "", "d": 1928, "ready": "كامل", "seen": "", "lat": 30.2540351, "lng": 31.5012929}, {"id": "p102", "n": "مطعم محمود الكبابجي - حكمدار المشاوي", "c": "مطاعم وكافيهات", "ad": "حي عرابي", "a": "", "r": 3.8, "rv": 139, "img": "https://newobour.surge.sh/img/sq/p102.webp", "ph": "01006090802", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D9%85%D8%AD%D9%85%D9%88%D8%AF+%D8%A7%D9%84%D9%83%D8%A8%D8%A7%D8%A8%D8%AC%D9%8A+-+%D8%AD%D9%83%D9%85%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%88%D9%8A&query_place_id=ChIJR_LE3SkFWBQRXuizgyIM8sk", "oh": "مفتوح 24 ساعة", "note": "", "d": 1997, "ready": "كامل", "seen": "", "lat": 30.2533083, "lng": 31.501675}, {"id": "p110", "n": "مطعم التيسير فول وفلافل فرع(٣)", "c": "مطاعم وكافيهات", "ad": "شارع 10 – حي عرابي", "a": "", "r": 3.5, "rv": 118, "img": "https://newobour.surge.sh/img/sq/p110.webp", "ph": "01222242036", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85+%D8%A7%D9%84%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1+%D9%81%D9%88%D9%84+%D9%88%D9%81%D9%84%D8%A7%D9%81%D9%84+%D9%81%D8%B1%D8%B9%28%D9%A3%29&query_place_id=ChIJWfkkwmYFWBQRhAFQjimVH6I", "oh": "مفتوح 24 ساعة", "note": "", "d": 1929, "ready": "كامل", "seen": "", "lat": 30.2540023, "lng": 31.501394}, {"id": "p63", "n": "ريد فلاج جيم", "c": "جيم وملاعب", "ad": "شارع البنزينة – حي المجد", "a": "", "r": 4.6, "rv": 95, "img": "https://newobour.surge.sh/img/sq/p63.webp", "ph": "01276422224", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Red+flag+gym&query_place_id=ChIJD30yCh4FWBQRbkaupBr-F-o", "oh": "مفتوح 24 ساعة", "note": "", "d": 343, "ready": "كامل", "seen": "", "lat": 30.276144, "lng": 31.52739889999999}, {"id": "n6", "n": "أسواق أجياد", "c": "سوبر ماركت وبقالة", "ad": "الظهير الصحراوى العاشر من رمضان، العبور – الظهير الصحراوي", "a": "", "r": 4.0, "rv": 65, "img": "https://newobour.surge.sh/img/sq/n6.webp", "ph": "01024110514", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%B3%D9%88%D8%A7%D9%82+%D8%A3%D8%AC%D9%8A%D8%A7%D8%AF&query_place_id=ChIJtRObVEoFWBQRmiFiXIyeDOQ", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 652, "ready": "كامل", "seen": "", "lat": 30.274766, "lng": 31.501957}, {"id": "p75", "n": "إن ١ جيم", "c": "جيم وملاعب", "ad": "مول الحياة حي المجد", "a": "", "r": 4.9, "rv": 53, "img": "https://newobour.surge.sh/img/sq/p75.webp", "ph": "01006753537", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=N1+GYM&query_place_id=ChIJWQpls7wFWBQRREr1l_keBxw", "oh": "مفتوح 24 ساعة", "note": "", "d": 142, "ready": "كامل", "seen": "", "lat": 30.2762979, "lng": 31.52115719999999}, {"id": "p109", "n": "حلواني استبرق", "c": "مطاعم وكافيهات", "ad": "حي عرابي", "a": "", "r": 4.4, "rv": 49, "img": "https://newobour.surge.sh/img/sq/p109.webp", "ph": "01033330248", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A7%D8%B3%D8%AA%D8%A8%D8%B1%D9%82&query_place_id=ChIJ75vhMgAFWBQRXAGKlLuWuyY", "oh": "الأحد: 9:00 ص – 1:00 ص\nالاثنين: 9:00 ص – 1:00 ص\nالثلاثاء: 9:00 ص – 1:00 ص\nالأربعاء: 9:00 ص – 1:00 ص\nالخميس: 9:00 ص – 1:00 ص\nالجمعة: 9:00 ص – 1:00 ص\nالسبت: 9:00 ص – 1:00 ص", "note": "", "d": 1938, "ready": "كامل", "seen": "", "lat": 30.2539061, "lng": 31.5014537}, {"id": "p82", "n": "أسواق غزاله خضروات وفواكه", "c": "خضار", "ad": "العبور الجديدة – حي المجد", "a": "", "r": 4.8, "rv": 47, "img": "https://newobour.surge.sh/img/sq/p82.webp", "ph": "01042595758", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A3%D8%B3%D9%88%D8%A7%D9%82+%D8%BA%D8%B2%D8%A7%D9%84%D9%87+%D8%AE%D8%B6%D8%B1%D9%88%D8%A7%D8%AA+%D9%88%D9%81%D9%88%D8%A7%D9%83%D9%87&query_place_id=ChIJp4_weoL5VxQR9bN79chQm3A", "oh": "مفتوح 24 ساعة", "note": "", "d": 582, "ready": "كامل", "seen": "", "lat": 30.2719309, "lng": 31.5162297}, {"id": "p18", "n": "مستشفى التعافي لعلاج الإدمان والطب النفسي", "c": "عيادات ومستشفيات", "ad": "منتجع عرابي - مدينة العبور - القاهرة – عرابي", "a": "", "r": 4.5, "rv": 47, "img": "https://newobour.surge.sh/img/sq/p18.webp", "ph": "010 03817170", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%81%D9%8A+%D9%84%D8%B9%D9%84%D8%A7%D8%AC+%D8%A7%D9%84%D8%A5%D8%AF%D9%85%D8%A7%D9%86+%D9%88%D8%A7%D9%84%D8%B7%D8%A8+%D8%A7%D9%84%D9%86%D9%81%D8%B3%D9%8A&query_place_id=ChIJu-smn2QDWBQRb2yd5KZMlok", "oh": "24 ساعة", "note": "", "d": 2215, "ready": "كامل", "seen": "", "lat": 30.2475137, "lng": 31.53703479999999}, {"id": "p121", "n": "بيبو جيم", "c": "جيم وملاعب", "ad": "شارع 10 – حي عرابي", "a": "", "r": 4.6, "rv": 46, "img": "https://newobour.surge.sh/img/sq/p121.webp", "ph": "01031113156", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=BIBO+GYM&query_place_id=ChIJjf9ZLSsFWBQR_f4_QaejVQk", "oh": "الأحد: 7:00 ص – 2:00 ص\nالاثنين: 7:00 ص – 2:00 ص\nالثلاثاء: 7:00 ص – 2:00 ص\nالأربعاء: 7:00 ص – 2:00 ص\nالخميس: 7:00 ص – 2:00 ص\nالجمعة: مغلق\nالسبت: 7:00 ص – 2:00 ص", "note": "", "d": 1468, "ready": "كامل", "seen": "", "lat": 30.2597485, "lng": 31.4983107}, {"id": "p115", "n": "مستشفي العبور العام", "c": "عيادات ومستشفيات", "ad": "عرابي", "a": "", "r": 4.2, "rv": 37, "img": "https://newobour.surge.sh/img/sq/p115.webp", "ph": "", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%8A+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%B9%D8%A7%D9%85&query_place_id=ChIJm0STXgAFWBQRygqlrrz2c04", "oh": "", "note": "", "d": 1645, "ready": "ناقص", "seen": "", "lat": 30.2568541, "lng": 31.5008103}, {"id": "p62", "n": "صيدلية د. هيلث", "c": "صيدليات", "ad": "العبور الجديدة – حي المجد", "a": "", "r": 5.0, "rv": 35, "img": "https://newobour.surge.sh/img/sq/p62.webp", "ph": "01042424656", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Dr+Health+Pharmacy&query_place_id=ChIJFXXYClMFWBQRwyJyGHUBU2k", "oh": "مفتوح 24 ساعة", "note": "", "d": 339, "ready": "كامل", "seen": "", "lat": 30.276115, "lng": 31.5274095}, {"id": "p108", "n": "صالون حلاقة محمد علي", "c": "صالونات ومكوجي", "ad": "كرييتف مول – حي عرابي", "a": "", "r": 4.9, "rv": 31, "img": "https://newobour.surge.sh/img/sq/p108.webp", "ph": "01119353575", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Mohamed+Ali+BARBER+SHOP+%D8%B5%D8%A7%D9%84%D9%88%D9%86+%D8%AD%D9%84%D8%A7%D9%82%D9%87&query_place_id=ChIJVfyASgAFWBQR7oXQLRvYpm4", "oh": "الأحد: 12:00 م – 1:00 ص\nالاثنين: 12:00 م – 1:00 ص\nالثلاثاء: 12:00 م – 1:00 ص\nالأربعاء: 12:00 م – 1:00 ص\nالخميس: 12:00 م – 1:00 ص\nالجمعة: 2:00 م – 1:00 ص\nالسبت: 12:00 م – 1:00 ص", "note": "", "d": 1937, "ready": "كامل", "seen": "", "lat": 30.253915, "lng": 31.5014544}, {"id": "p74", "n": "مؤسسة آلاء", "c": "مدارس وحضانات", "ad": "جمعية أحمد عرابي – عرابي", "a": "", "r": 4.6, "rv": 31, "img": "https://newobour.surge.sh/img/sq/p74.webp", "ph": "01066336167", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A4%D8%B3%D8%B3%D8%A9+%D8%A2%D9%84%D8%A7%D8%A1+%28Happy+World+school%29&query_place_id=ChIJbUxIJUYDWBQRNeeUHlhSBYU", "oh": "الأحد: 9:00 ص – 2:30 م\nالاثنين: 9:00 ص – 2:30 م\nالثلاثاء: 9:00 ص – 2:30 م\nالأربعاء: 9:00 ص – 2:30 م\nالخميس: 9:00 ص – 2:30 م\nالجمعة: مغلق\nالسبت: مغلق", "note": "", "d": 4617, "ready": "كامل", "seen": "", "lat": 30.2086109, "lng": 31.556185}, {"id": "p104", "n": "تو بينز كافيه", "c": "مطاعم وكافيهات", "ad": "شارع 10 – حي عرابي", "a": "", "r": 4.7, "rv": 29, "img": "https://newobour.surge.sh/img/sq/p104.webp", "ph": "01097218586", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Two+Beans+Cafe&query_place_id=ChIJYc9HWwAFWBQROBMw7UGruRY", "oh": "الأحد: 8:00 ص – 2:00 ص\nالاثنين: 8:00 ص – 2:00 ص\nالثلاثاء: 8:00 ص – 2:00 ص\nالأربعاء: 8:00 ص – 2:00 ص\nالخميس: 8:00 ص – 2:00 ص\nالجمعة: 8:00 ص – 2:00 ص\nالسبت: 8:00 ص – 2:00 ص", "note": "", "d": 1948, "ready": "كامل", "seen": "", "lat": 30.253762, "lng": 31.5016606}, {"id": "p34", "n": "سوبر ماركت أبو أسامة", "c": "سوبر ماركت وبقالة", "ad": "كمبوند سكن مصر العبور", "a": "", "r": 4.5, "rv": 27, "img": "https://newobour.surge.sh/img/sq/p34.webp", "ph": "01092656337", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D8%A8%D8%B1+%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%A3%D8%A8%D9%88+%D8%A3%D8%B3%D8%A7%D9%85%D8%A9&query_place_id=ChIJxwTvfi8FWBQRfjo7U1xL4EQ", "oh": "مفتوح 24 ساعة", "note": "", "d": 712, "ready": "كامل", "seen": "", "lat": 30.2669941, "lng": 31.5276992}, {"id": "p53", "n": "معمل سلامتك للتحاليل الطبية – فرع مول الكرامة", "c": "عيادات ومستشفيات", "ad": "مول الكرامة", "a": "", "r": 5.0, "rv": 24, "img": "https://newobour.surge.sh/img/sq/p53.webp", "ph": "01003270085", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B9%D9%85%D9%84+%D8%B3%D9%84%D8%A7%D9%85%D8%AA%D9%83+%D9%84%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9+-+Salamatak+Lab+%28%D9%85%D9%88%D9%84+%D8%A7%D9%84%D9%83%D8%B1%D8%A7%D9%85%D8%A9+-+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%29&query_place_id=ChIJH3auZf0FWBQRvgf-BVizwn0", "oh": "الأحد: 8:00 ص – 11:00 م\nالاثنين: 8:00 ص – 11:00 م\nالثلاثاء: 8:00 ص – 11:00 م\nالأربعاء: 8:00 ص – 11:00 م\nالخميس: 8:00 ص – 11:00 م\nالجمعة: 8:00 ص – 11:00 م\nالسبت: 8:00 ص – 11:00 م", "note": "", "d": 318, "ready": "كامل", "seen": "", "lat": 30.2729822, "lng": 31.5255412}, {"id": "n23", "n": "الضوي بيتزا و فطائر", "c": "مطاعم وكافيهات", "ad": "حي عرابي", "a": "", "r": 3.9, "rv": 22, "img": "https://newobour.surge.sh/img/sq/n23.webp", "ph": "01093719074", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B6%D9%88%D9%8A+%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7+%D9%88+%D9%81%D8%B7%D8%A7%D8%A6%D8%B1&query_place_id=ChIJzQeftu8FWBQRutfXcbh4qWg", "oh": "يوميًا ١٠:٠٠ص – ١:٠٠ص", "note": "", "d": 1895, "ready": "كامل", "seen": "", "lat": 30.254337, "lng": 31.501332}, {"id": "p103", "n": "صيدلية د/عبدالله (دار الدواء)", "c": "صيدليات", "ad": "حي عرابي", "a": "", "r": 3.1, "rv": 21, "img": "https://newobour.surge.sh/img/sq/p103.webp", "ph": "01147417150", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9+%D8%AF%2F%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87+%28%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1%29&query_place_id=ChIJ86_M6RQFWBQR4TTjmTJ3X9E", "oh": "مفتوح 24 ساعة", "note": "", "d": 2017, "ready": "كامل", "seen": "", "lat": 30.25312539999999, "lng": 31.5016534}, {"id": "n16", "n": "عيادة دكتور محمد شرشوح", "c": "عيادات ومستشفيات", "ad": "حي الحرية - مول ال غباشي بجوارمدرسة الجمهورية", "a": "", "r": 5.0, "rv": 19, "img": "https://newobour.surge.sh/img/sq/n16.webp", "ph": "01055751314", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%AD%D9%85%D8%AF+%D8%B4%D8%B1%D8%B4%D9%88%D8%AD&query_place_id=ChIJW-uFQAAFWBQRbx4g3qILbv8", "oh": "يوميًا ٣:٠٠م – ١٢:٠٠ص", "note": "", "d": 221, "ready": "كامل", "seen": "", "lat": 30.272685, "lng": 31.507019}, {"id": "p26", "n": "مدرسه احمد زويل التجريبيه الرسميه لغات", "c": "مدارس وحضانات", "ad": "منطقة الياقوت", "a": "", "r": 4.4, "rv": 15, "img": "https://newobour.surge.sh/img/sq/p26.webp", "ph": "010 06434291", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D8%B1%D8%B3%D9%87+%D8%A7%D8%AD%D9%85%D8%AF+%D8%B2%D9%88%D9%8A%D9%84+%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D9%87+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D9%87+%D9%84%D8%BA%D8%A7%D8%AA&query_place_id=ChIJlbtRUAADWBQRUS_qTPfLq8E", "oh": "مغلق\nالسبت ٦:٤٥ ص", "note": "", "d": 127, "ready": "كامل", "seen": "", "lat": 30.2763267, "lng": 31.5626961}, {"id": "p118", "n": "اسواق الزاملى جنة العبور", "c": "سوبر ماركت وبقالة", "ad": "الحي الثامن", "a": "", "r": 4.1, "rv": 15, "img": "https://newobour.surge.sh/img/sq/p118.webp", "ph": "01097418906", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D9%88%D8%A7%D9%82+%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84%D9%89+%D8%AC%D9%86%D8%A9+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1&query_place_id=ChIJF4yJF6sFWBQRfCeXhziYLyU", "oh": "مفتوح 24 ساعة", "note": "", "d": 1555, "ready": "كامل", "seen": "", "lat": 30.2586694, "lng": 31.4985974}, {"id": "n24", "n": "بيتزا الرحمة", "c": "مطاعم وكافيهات", "ad": "الظهير الصحراوى – الظهير الصحراوي", "a": "", "r": 4.3, "rv": 14, "img": "https://newobour.surge.sh/img/sq/n24.webp", "ph": "01006260147", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7+%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D8%A9&query_place_id=ChIJNZtKR_AFWBQRjTdeYZIAVLY", "oh": "", "note": "", "d": 631, "ready": "كامل", "seen": "", "lat": 30.274496, "lng": 31.501971}, {"id": "n25", "n": "خامات حلويات يونس ومنتجات درب البرابرة", "c": "مطاعم وكافيهات", "ad": "اول المجد مول معمار الاشراف العبور", "a": "", "r": 4.0, "rv": 12, "img": "https://newobour.surge.sh/img/sq/n25.webp", "ph": "01063140428", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%AE%D8%A7%D9%85%D8%A7%D8%AA+%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D9%8A%D9%88%D9%86%D8%B3+%D9%88%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA+%D8%AF%D8%B1%D8%A8+%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1%D8%A9&query_place_id=ChIJZ4ZKI7kFWBQRkOxLS5ytxO8", "oh": "يوميًا ١٠:٠٠ص – ١١:٣٠م", "note": "", "d": 453, "ready": "كامل", "seen": "", "lat": 30.272863, "lng": 31.51085}, {"id": "p59", "n": "صيدليات فتوح", "c": "صيدليات", "ad": "مول الكرامة", "a": "", "r": 3.5, "rv": 11, "img": "https://newobour.surge.sh/img/sq/p59.webp", "ph": "01040228880", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA+%D9%81%D8%AA%D9%88%D8%AD&query_place_id=ChIJ42vdsHIFWBQRenEBvwpxV4g", "oh": "مفتوح 24 ساعة", "note": "", "d": 309, "ready": "كامل", "seen": "", "lat": 30.27357049999999, "lng": 31.5256281}, {"id": "p52", "n": "مؤمن ماركت", "c": "سوبر ماركت وبقالة", "ad": "حي المجد", "a": "", "r": 4.4, "rv": 11, "img": "https://newobour.surge.sh/img/sq/p52.webp", "ph": "01050052161", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A4%D9%85%D9%86+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJ7RSCZAAFWBQRDDb92QyxKAU", "oh": "مفتوح 24 ساعة", "note": "| رقم تاني على اللافتة: 01212181061", "d": 546, "ready": "كامل", "seen": "", "lat": 30.2778864, "lng": 31.5309342}, {"id": "n74", "n": "عطارة فجر الإسلام", "c": "محلات ولوازم", "ad": "الحسن مول حي الحرية", "a": "", "r": 5.0, "rv": 7, "img": "https://newobour.surge.sh/img/sq/n74.webp", "ph": "01023081059", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B7%D8%A7%D8%B1%D8%A9+%D9%81%D8%AC%D8%B1+%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85&query_place_id=ChIJySnKAQAFWBQR3yw-4JwFboo", "oh": "يوميًا ١٠ص – ٢ص", "note": "", "d": 398, "ready": "كامل", "seen": "", "lat": 30.273324, "lng": 31.509668}, {"id": "p78", "n": "صيدلية د.كريم مصطفي - العبور الجديدة", "c": "صيدليات", "ad": "حي المجد مول المجد", "a": "", "r": 5.0, "rv": 7, "img": "https://newobour.surge.sh/img/sq/p78.webp", "ph": "01040337733", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9+%D8%AF.%D9%83%D8%B1%D9%8A%D9%85+%D9%85%D8%B5%D8%B7%D9%81%D9%8A+-+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&query_place_id=ChIJpzZGxJAFWBQRJ4dL1WTpfsI", "oh": "الأحد: 8:00 ص – 4:00 ص\nالاثنين: 8:00 ص – 4:00 ص\nالثلاثاء: 8:00 ص – 4:00 ص\nالأربعاء: 8:00 ص – 4:00 ص\nالخميس: 8:00 ص – 4:00 ص\nالجمعة: 8:00 ص – 4:00 ص\nالسبت: 8:00 ص – 4:00 ص", "note": "", "d": 553, "ready": "كامل", "seen": "", "lat": 30.2718446, "lng": 31.5166834}, {"id": "p37", "n": "صالون أحمد الصغير للحلاقة", "c": "صالونات ومكوجي", "ad": "صنيه ابو اسامه مول معمار الاشراف س – حي سكن مصر", "a": "", "r": 4.9, "rv": 7, "img": "https://newobour.surge.sh/img/sq/p37.webp", "ph": "010 09571056", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Ahmed+ElSaghier+Barber+Shop&query_place_id=ChIJLZK4u40FWBQRR6l2lCKlODc", "oh": "24 ساعة", "note": "", "d": 735, "ready": "كامل", "seen": "", "lat": 30.2668252, "lng": 31.5274304}, {"id": "p119", "n": "جنة العبور للعيادات الطبية", "c": "عيادات ومستشفيات", "ad": "الحي الثامن – الحي الثامن", "a": "", "r": 3.6, "rv": 7, "img": "https://newobour.surge.sh/img/sq/p119.webp", "ph": "01063411506", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Gannet+El+Obour+Medical+Clinics&query_place_id=ChIJ1wj63o8FWBQR91qn8d0ucaw", "oh": "", "note": "", "d": 1585, "ready": "كامل", "seen": "", "lat": 30.2583828, "lng": 31.4985452}, {"id": "n5", "n": "طيور المصطفى للدواجن", "c": "سوبر ماركت وبقالة", "ad": "حي عرابي", "a": "", "r": 5.0, "rv": 7, "img": "https://newobour.surge.sh/img/sq/n5.webp", "ph": "01095545601", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B7%D9%8A%D9%88%D8%B1+%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86&query_place_id=ChIJd9WCRgMFWBQRp3-zX_ATo3w", "oh": "", "note": "", "d": 1901, "ready": "كامل", "seen": "", "lat": 30.25431, "lng": 31.501229}, {"id": "p66", "n": "عرابي ماركت", "c": "سوبر ماركت وبقالة", "ad": "عرابي", "a": "", "r": 4.3, "rv": 7, "img": "https://newobour.surge.sh/img/sq/p66.webp", "ph": "01121687777", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%B1%D8%A7%D8%A8%D9%8A+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJeeA4IXMFWBQRd6lmJYxGTh4", "oh": "مفتوح 24 ساعة", "note": "", "d": 4461, "ready": "كامل", "seen": "", "lat": 30.22591, "lng": 31.5228653}, {"id": "n53", "n": "كشري الزعيم الأصلي", "c": "مطاعم وكافيهات", "ad": "مول جنة المجد – بجوار مدرسة بلال بن رباح، حي المجد", "a": "", "r": 2.5, "rv": 6, "img": "https://newobour.surge.sh/img/sq/n53.webp", "ph": "", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D8%B1%D9%8A+%D8%A7%D9%84%D8%B2%D8%B9%D9%8A%D9%85&query_place_id=ChIJLcnbKwAFWBQR8n_jUbka_pg", "oh": "", "note": "كشري بخلطة مظبوطة ودقة على أصولها وصلصة غنية وقرمشة.", "d": 380, "ready": "ناقص", "seen": "2026-12-10", "lat": 30.276546, "lng": 31.53015}, {"id": "n37", "n": "سيتى ماركت", "c": "سوبر ماركت وبقالة", "ad": "حي المجد", "a": "", "r": 3.7, "rv": 6, "img": "https://newobour.surge.sh/img/sq/n37.webp", "ph": "01091976476", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%8A%D8%AA%D9%89+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJPUGEPwAFWBQRQzbzzAYbFT0", "oh": "", "note": "", "d": 382, "ready": "كامل", "seen": "", "lat": 30.276612, "lng": 31.52998}, {"id": "p87", "n": "دريم ماركت العبور الجديدة", "c": "سوبر ماركت وبقالة", "ad": "المجد مول الحرية معمار الاشراف الم", "a": "", "r": 3.7, "rv": 6, "img": "https://newobour.surge.sh/img/sq/p87.webp", "ph": "01013079097", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Dream+market%D8%AF%D8%B1%D9%8A%D9%85+%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87&query_place_id=ChIJ2wfvRAAFWBQRK1P46iur3U4", "oh": "مفتوح 24 ساعة", "note": "", "d": 463, "ready": "كامل", "seen": "", "lat": 30.2728118, "lng": 31.511004}, {"id": "p44", "n": "مستر سلطعون – فرع العبور", "c": "مطاعم وكافيهات", "ad": "القليوبيه مدينه العبور – حي الكرامة", "a": "", "r": 5.0, "rv": 5, "img": "https://newobour.surge.sh/img/sq/p44.webp", "ph": "012 73821975", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B1+%D8%B3%D9%84%D8%B7%D8%B9%D9%88%D9%88%D9%86+%D9%81%D8%B1%D8%B9+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1&query_place_id=ChIJ7cknJPcFWBQRPrqjL7-NqyA", "oh": "الأحد: 10:00 ص – 2:00 ص\nالاثنين: 10:00 ص – 2:00 ص\nالثلاثاء: 10:00 ص – 2:00 ص\nالأربعاء: 10:00 ص – 2:00 ص\nالخميس: 10:00 ص – 2:00 ص\nالجمعة: 10:00 ص – 2:00 ص\nالسبت: 10:00 ص – 2:00 ص", "note": "", "d": 136, "ready": "كامل", "seen": "", "lat": 30.2721145, "lng": 31.5286218}, {"id": "p60", "n": "اسواق محمد الزاملي", "c": "سوبر ماركت وبقالة", "ad": "مدينة العبور (جملة وقطاعي)", "a": "", "r": 3.8, "rv": 5, "img": "https://newobour.surge.sh/img/sq/p60.webp", "ph": "", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D9%88%D8%A7%D9%82+%D9%85%D8%AD%D9%85%D8%AF+%D8%A7%D9%84%D8%B2%D8%A7%D9%85%D9%84%D9%8A&query_place_id=ChIJI3NhxTAFWBQR5YYIAyjLaCM", "oh": "مفتوح 24 ساعة", "note": "", "d": 450, "ready": "ناقص", "seen": "", "lat": 30.2720668, "lng": 31.5243791}, {"id": "p28", "n": "سوبر ماركت دهب", "c": "سوبر ماركت وبقالة", "ad": "العبور الجديدة", "a": "", "r": 4.8, "rv": 5, "img": "https://newobour.surge.sh/img/sq/p28.webp", "ph": "", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D8%A8%D8%B1+%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%AF%D9%87%D8%A8&query_place_id=ChIJwfyGFgADWBQRu0rmPPO6R_I", "oh": "", "note": "", "d": 816, "ready": "ناقص", "seen": "", "lat": 30.2739644, "lng": 31.5541855}, {"id": "p77", "n": "صيدلية مول الحياة", "c": "صيدليات", "ad": "حي المجد", "a": "", "r": 5.0, "rv": 4, "img": "https://newobour.surge.sh/img/sq/p77.webp", "ph": "01553000794", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9+%D9%85%D9%88%D9%84+%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9&query_place_id=ChIJY-p9yTQFWBQRduiedO97Q8Q", "oh": "مفتوح 24 ساعة", "note": "", "d": 157, "ready": "كامل", "seen": "", "lat": 30.2764349, "lng": 31.5210466}, {"id": "p51", "n": "صالون خيري للحلاقة", "c": "صالونات ومكوجي", "ad": "", "a": "", "r": 5.0, "rv": 4, "img": "https://newobour.surge.sh/img/sq/p51.webp", "ph": "011 28076582", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Khairy+Barber+Shop&query_place_id=ChIJdfbTBgAFWBQRmz5oHDIdAOY", "oh": "الأحد: 12:00 م – 2:00 ص\nالاثنين: 12:00 م – 2:00 ص\nالثلاثاء: 12:00 م – 2:00 ص\nالأربعاء: 12:00 م – 2:00 ص\nالخميس: 12:00 م – 2:00 ص\nالجمعة: 12:00 م – 2:00 ص\nالسبت: 12:00 م – 2:00 ص", "note": "", "d": 403, "ready": "ناقص", "seen": "", "lat": 30.2767375, "lng": 31.5302344}, {"id": "p80", "n": "قطونيل العبور الجديدة", "c": "محلات ولوازم", "ad": "حى المجد / مول المجد", "a": "", "r": 4.8, "rv": 4, "img": "https://newobour.surge.sh/img/sq/p80.webp", "ph": "01069950568", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%82%D8%B7%D9%88%D9%86%D9%8A%D9%84+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9&query_place_id=ChIJU8rOa3EFWBQRwXLPlQ1LUBc", "oh": "الأحد: 11:00 ص – 12:00 ص\nالاثنين: 11:00 ص – 12:00 ص\nالثلاثاء: 11:00 ص – 12:00 ص\nالأربعاء: 11:00 ص – 12:00 ص\nالخميس: 11:00 ص – 12:00 ص\nالجمعة: 3:00 م – 12:00 ص\nالسبت: 11:00 ص – 12:00 ص", "note": "", "d": 542, "ready": "كامل", "seen": "", "lat": 30.2719699, "lng": 31.5167119}, {"id": "p220", "n": "نص كباب الفهلاوي", "c": "مطاعم وكافيهات", "ad": "مول الحسن – خلف مول الحرية، العبور الجديدة", "a": "", "r": "4.8", "rv": 4, "img": "https://newobour.surge.sh/img/sq/p220.webp", "ph": "01155005781", "tels": ["01012312931"], "m": "https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B5%20%D9%83%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9", "oh": "", "note": "صينية ٥ صحاب بـ ٥٥٠ جنيه: نص فرخة ونص كفتة وربع ممبار وربع سجق وأرز وسلطة وطحينة. وعندهم صواني تانية على صفحتهم من ٣٥٠ لـ١٢٠٠ جنيه.", "d": null, "ready": "ناقص", "seen": "2026-12-11", "lat": null, "lng": null}, {"id": "p2", "n": "هايبر ماركت البستان", "c": "سوبر ماركت وبقالة", "ad": "شارع سنتر البستان – جنب بيت أبو عبده", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/p2.webp", "ph": "01133601256", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%87%D8%A7%D9%8A%D8%A8%D8%B1%20%D9%85%D8%A7%D8%B1%D9%83%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B3%D8%AA%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9", "oh": "", "note": "", "d": 54, "ready": "كامل", "seen": "", "lat": 30.2509986, "lng": 31.5602074}, {"id": "n4", "n": "اسماك البحر المتوسط", "c": "سوبر ماركت وبقالة", "ad": "شارع مدرسة الجمهورية، العبور – حي الحرية", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/n4.webp", "ph": "01127966285", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D9%85%D8%A7%D9%83+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1+%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B7&query_place_id=ChIJS6rryEwFWBQRv5yZlrrz-HM", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 305, "ready": "كامل", "seen": "", "lat": 30.273416, "lng": 31.50644}, {"id": "p88", "n": "تسالي جمال", "c": "سوبر ماركت وبقالة", "ad": "الفاصل بين الحرية والمجد عند دخول", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/p88.webp", "ph": "01108806797", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%AA%D8%B3%D8%A7%D9%84%D9%8A+%D8%AC%D9%85%D8%A7%D9%84&query_place_id=ChIJFVHuK8kFWBQR32q2Hgn-F1g", "oh": "مفتوح 24 ساعة", "note": "", "d": 460, "ready": "كامل", "seen": "", "lat": 30.2728206, "lng": 31.5109584}, {"id": "n15", "n": "عيادات بانوراما التخصصية", "c": "عيادات ومستشفيات", "ad": "الظهير الصحراوى – الظهير الصحراوي", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/n15.webp", "ph": "01014975710", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA+%D8%A8%D8%A7%D9%86%D9%88%D8%B1%D8%A7%D9%85%D8%A7+%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%D8%A9&query_place_id=ChIJRXwWIAAFWBQRxej7Uuq7GgY", "oh": "الأحد ٣:٠٠ – ١١:٥٩م · الاثنين ٣:٠٠ – ١١:٥٩م · الثلاثاء ٣:٠٠ – ١١:٥٩م · الأربعاء ٣:٠٠ – ١١:٥٩م · الخميس ٣:٠٠ – ١١:٥٩م · الجمعة مغلق · السبت ٣:٠٠ – ١١:٥٩م", "note": "", "d": 628, "ready": "كامل", "seen": "", "lat": 30.274517, "lng": 31.502035}, {"id": "p35", "n": "خضار وفاكهه", "c": "خضار", "ad": "سكن مصر", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/p35.webp", "ph": "01130949737", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%AE%D8%B6%D8%A7%D8%B1+%D9%88%D9%81%D8%A7%D9%83%D9%87%D9%87&query_place_id=ChIJebbdWQAFWBQRmZzgbhZPS1o", "oh": "", "note": "", "d": 731, "ready": "كامل", "seen": "", "lat": 30.2668382, "lng": 31.5275424}, {"id": "p106", "n": "المدينة المنورة حدايد و بويات و أدوات صحية و أدوات كهربائي", "c": "محلات ولوازم", "ad": "شارع خط عشرة - كريتيف مول - العبور – حي عرابي", "a": "", "r": 4.7, "rv": 3, "img": "https://newobour.surge.sh/img/sq/p106.webp", "ph": "01557989567", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9+%D8%AD%D8%AF%D8%A7%D9%8A%D8%AF+%D9%88+%D8%A8%D9%88%D9%8A%D8%A7%D8%AA+%D9%88+%D8%A3%D8%AF%D9%88%D8%A7%D8%AA+%D8%B5%D8%AD%D9%8A%D8%A9+%D9%88+%D8%A3%D8%AF%D9%88%D8%A7%D8%AA+%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9&query_place_id=ChIJ8_EFz8QFWBQRnEBx-Kkj9sw", "oh": "الأحد: 9:00 ص – 11:00 م\nالاثنين: 9:00 ص – 11:00 م\nالثلاثاء: 9:00 ص – 11:00 م\nالأربعاء: 9:00 ص – 11:00 م\nالخميس: 9:00 ص – 11:00 م\nالجمعة: 9:00 ص – 11:00 م\nالسبت: 9:00 ص – 11:00 م", "note": "", "d": 1980, "ready": "كامل", "seen": "", "lat": 30.25348, "lng": 31.501592}, {"id": "p42", "n": "عيادات الفردوس الطبية التخصصية - جمعية احمد عرابى", "c": "عيادات ومستشفيات", "ad": "مع خط 4 شمال", "a": "", "r": 5.0, "rv": 3, "img": "https://newobour.surge.sh/img/sq/p42.webp", "ph": "01005778600", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA+%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%88%D8%B3+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9+%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D9%8A%D8%A9+-+%D8%AC%D9%85%D8%B9%D9%8A%D8%A9+%D8%A7%D8%AD%D9%85%D8%AF+%D8%B9%D8%B1%D8%A7%D8%A8%D9%89&query_place_id=ChIJlWg68-QDWBQRm1KLeCS-YBc", "oh": "مفتوح 24 ساعة", "note": "", "d": 3691, "ready": "ناقص", "seen": "", "lat": 30.2190756, "lng": 31.5460307}, {"id": "n33", "n": "٢ بن كافيه", "c": "مطاعم وكافيهات", "ad": "مول النخيل، شارع البطل أحمد عبد العزيز – حي المجد", "a": "", "r": 5.0, "rv": 2, "img": "https://newobour.surge.sh/img/sq/n33.webp", "ph": "01119516544", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=2BN+Cafe&query_place_id=ChIJIUhvA-EFWBQRAzrhG4IC6OA", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 417, "ready": "كامل", "seen": "", "lat": 30.271313, "lng": 31.511136}, {"id": "p85", "n": "محل فتحة خير للخضروات والفاكهه", "c": "خضار", "ad": "عمارة 99 – حي المجد", "a": "", "r": 5.0, "rv": 2, "img": "https://newobour.surge.sh/img/sq/p85.webp", "ph": "010 66045809", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84+%D9%81%D8%AA%D8%AD%D8%A9+%D8%AE%D9%8A%D8%B1+%D9%84%D9%84%D8%AE%D8%B6%D8%B1%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D9%81%D8%A7%D9%83%D9%87%D9%87&query_place_id=ChIJce1icAAFWBQRhkyJJ3WZFUM", "oh": "24 ساعة", "note": "", "d": 660, "ready": "كامل", "seen": "", "lat": 30.2734553, "lng": 31.5129347}, {"id": "n8", "n": "ماركت ٥ إم", "c": "سوبر ماركت وبقالة", "ad": "حي الحرية شارع مصطفي محمود مول ال غباشي، العبور", "a": "", "r": 5.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/n8.webp", "ph": "01014101481", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%A7%D8%B1%D9%83%D8%AA+5M&query_place_id=ChIJEdgg-AoFWBQRmSabT3RQOM8", "oh": "الأحد ٧:٠٠ص – ١:٠٠ص · الاثنين ٧:٠٠ص – ١:٠٠ص · الثلاثاء ٧:٠٠ص – ١:٠٠ص · الأربعاء ٧:٠٠ص – ١:٠٠ص · الخميس ٧:٠٠ص – ١:٠٠ص · الجمعة ١٠:٠٠ص – ١:٠٠ص · السبت ١٠:٠٠ص – ١:٠٠ص", "note": "", "d": 222, "ready": "كامل", "seen": "", "lat": 30.27269, "lng": 31.507019}, {"id": "n27", "n": "مخبوزات وحلواني الحرية", "c": "مخابز وحلواني", "ad": "أول المجد مول الحرية الحرية مول معمار الاشراف", "a": "", "r": 4.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/n27.webp", "ph": "01154262800", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AE%D8%A8%D9%88%D8%B2%D8%A7%D8%AA+%D9%88%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A+%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9&query_place_id=ChIJ6xRTEwQbWBQRMcNlov25Exk", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 435, "ready": "كامل", "seen": "", "lat": 30.273106, "lng": 31.510421}, {"id": "n45", "n": "مخبز عيش وملح", "c": "مخابز وحلواني", "ad": "شارع المسجد – حي المجد", "a": "", "r": 4.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/n45.webp", "ph": "01024794326", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AE%D8%A8%D8%B2+%D8%B9%D9%8A%D8%B4+%D9%88%D9%85%D9%84%D8%AD&query_place_id=ChIJTx1IdbIFWBQR-PUR846MRHE", "oh": "", "note": "", "d": 464, "ready": "كامل", "seen": "", "lat": 30.277403, "lng": 31.529811}, {"id": "p79", "n": "اكسبشن ماركت", "c": "سوبر ماركت وبقالة", "ad": "حي المجد مول المجد معمار الاشراف", "a": "", "r": 5.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/p79.webp", "ph": "01024549442", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%83%D8%B3%D8%A8%D8%B4%D9%86+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJ10okC0j5VxQRDGo2VRUl-ss", "oh": "مفتوح 24 ساعة", "note": "", "d": 543, "ready": "كامل", "seen": "", "lat": 30.2719536, "lng": 31.5167216}, {"id": "n68", "n": "كشري رنان", "c": "مطاعم وكافيهات", "ad": "شارع امامي، العبور – حي المجد", "a": "", "r": 1.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/n68.webp", "ph": "01033923616", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D8%B1%D9%8A+%D8%B1%D9%86%D8%A7%D9%86&query_place_id=ChIJu82sPVsFWBQR2pBBN-XK7EY", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 555, "ready": "كامل", "seen": "", "lat": 30.271888, "lng": 31.516618}, {"id": "n7", "n": "سيتي ماركت", "c": "سوبر ماركت وبقالة", "ad": "الظهير الصحراوى – الظهير الصحراوي", "a": "", "r": 5.0, "rv": 1, "img": "https://newobour.surge.sh/img/sq/n7.webp", "ph": "01013941701", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%8A%D8%AA%D9%8A+%D9%85%D8%A7%D8%B1%D9%83%D8%AA&query_place_id=ChIJUZgmEQAFWBQREnpMNIq6xL4", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 629, "ready": "كامل", "seen": "", "lat": 30.27439, "lng": 31.501887}, {"id": "n89", "n": "مدرسة الدكتور مجدي يعقوب", "c": "مدارس وحضانات", "ad": "الحي ١٦ – البستان، العبور الجديدة", "a": "", "r": null, "rv": 0, "img": "https://newobour.surge.sh/img/sq/n89.webp", "ph": "", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D8%B1%D8%B3%D8%A9+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%AC%D8%AF%D9%8A+%D9%8A%D8%B9%D9%82%D9%88%D8%A8+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9", "oh": "", "note": "مدرسة حكومية جديدة: ٥٦ فصل لرياض الأطفال والابتدائي والإعدادي على ٥٦٠٠ م²، وفيها ملاعب. اتسلّمت لإدارة العبور التعليمية سبتمبر ٢٠٢٦، ولسه بتتجهّز — مفيش إعلان رسمي ببدء استقبال الطلاب، والطلاب لسه في مدرسة مصطفى كامل (آخر متابعة: نوفمبر ٢٠٢٦).", "d": 0, "ready": "ناقص", "seen": 1, "lat": null, "lng": null}, {"id": "p6", "n": "سوبر ماركت اولاد هندي", "c": "سوبر ماركت وبقالة", "ad": "البستان – سنتر البستان، جنب هايبر البستان", "a": "البستان", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p6.webp", "ph": "01043757918", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D8%A8%D8%B1+%D9%85%D8%A7%D8%B1%D9%83%D8%AA+%D8%A7%D9%88%D9%84%D8%A7%D8%AF+%D9%87%D9%86%D8%AF%D9%8A&query_place_id=ChIJjwjPRwADWBQRCEeq8qwCVi4", "oh": "", "note": "", "d": 120, "ready": "ناقص", "seen": "", "lat": 30.250866, "lng": 31.5608871}, {"id": "p7", "n": "بيت أبو عبده", "c": "مطاعم وكافيهات", "ad": "شارع سنتر البستان – جنب هايبر ماركت البستان", "a": "البستان", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p7.webp", "ph": "015 56228546", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%8A%D8%AA+%D8%A3%D8%A8%D9%88+%D8%B9%D8%A8%D8%AF%D9%87&query_place_id=ChIJp7mdR_sDWBQRJiJclEcaJ40", "oh": "24 ساعة", "note": "فول وطعمية — سنتر البستان، جنب ماركت أولاد هندي", "d": 122, "ready": "ناقص", "seen": "", "lat": 30.2497168, "lng": 31.5612218}, {"id": "p46", "n": "صيدليه الكرامه العبور الجديده", "c": "صيدليات", "ad": "العبور الجديدة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p46.webp", "ph": "01022007171", "tels": ["01022007177", "01125908920"], "m": "", "oh": "", "note": "", "d": 150, "ready": "ناقص", "seen": "", "lat": null, "lng": null}, {"id": "n22", "n": "محل العجايبي للحدايد والبويات", "c": "محلات ولوازم", "ad": "مول كريتيف حي الحرية امامي بجوار مدرسة الجمهورية، شارع التسعين", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n22.webp", "ph": "01220370547", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84+%D8%A7%D9%84%D8%B9%D8%AC%D8%A7%D9%8A%D8%A8%D9%8A+%D9%84%D9%84%D8%AD%D8%AF%D8%A7%D9%8A%D8%AF+%D9%88%D8%A7%D9%84%D8%A8%D9%88%D9%8A%D8%A7%D8%AA&query_place_id=ChIJySJJXPL5VxQRCCjqrhQ-VZ0", "oh": "الأحد ٩:٠٠ص – ٥:٠٠م · الاثنين ٩:٠٠ص – ٨:٠٠م · الثلاثاء ٩:٠٠ص – ٨:٠٠م · الأربعاء ٩:٠٠ص – ٨:٠٠م · الخميس ٩:٠٠ص – ٨:٠٠م · الجمعة ٩:٠٠ص – ٨:٠٠م · السبت ٩:٠٠ص – ٨:٠٠م", "note": "", "d": 248, "ready": "كامل", "seen": "", "lat": 30.271954, "lng": 31.50471}, {"id": "n85", "n": "منظفات إنتعاش", "c": "محلات ولوازم", "ad": "مول الكرامة العبور، محافظة القليوبية، مصر", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n85.webp", "ph": "01003737264", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%B8%D9%81%D8%A7%D8%AA+%D8%A5%D9%86%D8%AA%D8%B9%D8%A7%D8%B4&query_place_id=ChIJ81FcYgAFWBQRhF4tccmhKfE", "oh": "يوميًا ٢٤ ساعة", "note": "", "d": 315, "ready": "كامل", "seen": "", "lat": 30.273493, "lng": 31.525554}, {"id": "n81", "n": "معرض دهانات الجزيرة – المصطفى", "c": "محلات ولوازم", "ad": "سنتر الكرامه محل 13 مركز المصطفي، الكرامة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n81.webp", "ph": "01025115482", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Jazeera+Paints+Showroom+-+Al+Mostafa&query_place_id=ChIJh3_ap2QFWBQRLEsKUdqRXgA", "oh": "يوميًا ١٠ص – ١٠م", "note": "", "d": 340, "ready": "ناقص", "seen": "", "lat": 30.273403, "lng": 31.525291}, {"id": "n76", "n": "مكتبة الخوارزمي", "c": "محلات ولوازم", "ad": "حي الحرية، بجوار المخبز، مول الحسن", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n76.webp", "ph": "01555624501", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%AA%D8%A8%D8%A9+%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A+%7C+AL-KHWARIZMY+LIBRARY&query_place_id=ChIJg91fe8oFWBQRr-aOY9kDqek", "oh": "الأحد ٧ص – ٨م · الاثنين ٧ص – ٨م · الثلاثاء ٧ص – ٨م · الأربعاء ٧ص – ٨م · الخميس ٧ص – ٨م · الجمعة مغلق · السبت ٧ص – ٨م", "note": "", "d": 379, "ready": "ناقص", "seen": "", "lat": 30.273157, "lng": 31.509588}, {"id": "n79", "n": "نظارات تميم", "c": "محلات ولوازم", "ad": "مول الحريه معمار الاشراف، العبور الجديدة، الحرية", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n79.webp", "ph": "01141629485", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA+%D8%AA%D9%85%D9%8A%D9%85&query_place_id=ChIJ-Y1uxesFWBQRYoRc7zKBSfA", "oh": "يوميًا ١٢ص – ١٢م", "note": "", "d": 445, "ready": "كامل", "seen": "", "lat": 30.272999, "lng": 31.510642}, {"id": "n32", "n": "مدرسة ماونتن فيو الدولية للتكنولوجيا التطبيقية", "c": "مدارس وحضانات", "ad": "الظهير الصحراوي", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n32.webp", "ph": "01064216153", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AF%D8%B1%D8%B3%D8%A9+%D9%85%D8%A7%D9%88%D9%86%D8%AA%D9%86+%D9%81%D9%8A%D9%88+%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A%D8%A9+%D9%84%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7+%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%8A%D8%A9&query_place_id=ChIJ6_CkJZgFWBQRiFoVRfGJl-Y", "oh": "الأحد ٧:٣٠ص – ٤:٠٠م · الاثنين ٧:٣٠ص – ٤:٠٠م · الثلاثاء ٧:٣٠ص – ٤:٠٠م · الأربعاء ٧:٣٠ص – ٤:٠٠م · الخميس ٧:٣٠ص – ٤:٠٠م · الجمعة مغلق · السبت مغلق", "note": "", "d": 584, "ready": "كامل", "seen": "", "lat": 30.274498, "lng": 31.502643}, {"id": "n39", "n": "عيادة كلير للأسنان", "c": "عيادات ومستشفيات", "ad": "مول سكن مصر معمار الاشراف، العبور", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/n39.webp", "ph": "01221280224", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=Clear+Dental+Clinic&query_place_id=ChIJ7_iOJuoFWBQRVNmhZipXeik", "oh": "الأحد ٣:٠٠ – ١١:٠٠م · الاثنين ٣:٠٠ – ١١:٠٠م · الثلاثاء ٣:٠٠ – ١١:٠٠م · الأربعاء ٣:٠٠ – ١١:٠٠م · الخميس ٣:٠٠ – ١١:٠٠م · الجمعة مغلق · السبت ٣:٠٠ – ١١:٠٠م", "note": "", "d": 736, "ready": "كامل", "seen": "", "lat": 30.266821, "lng": 31.527378}, {"id": "p237", "n": "كاو كاو فرايد تشيكن", "c": "مطاعم وكافيهات", "ad": "شارع الشباب، أمام ميدان الصورة، تريند بارك، مدينة العبور", "a": "الشباب", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/cowcow.webp", "ph": "01034444035", "tels": ["01114171118"], "m": "https://maps.google.com/?q=30.267839,31.4793625", "oh": "", "note": "افتتح ١٧ ديسمبر ٢٠٢٦ — الدبوس على تريند بارك.", "d": null, "ready": "", "seen": "2026-12-18", "lat": 30.267839, "lng": 31.4793625}, {"id": "p218", "n": "موان المصطفى", "c": "محلات ولوازم", "ad": "سنتر البستان - شارع سنترال البستان", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p218.webp", "ph": "01110207024", "tels": [], "m": "", "oh": "", "note": "بانيوهات بجميع الأنواع، رخام جالكسي وحلايب وأسود أسواني لكل المقاسات، رخامة المطبخ، وتوصيل لحد باب البيت.", "d": null, "ready": "ناقص", "seen": "", "lat": null, "lng": null}, {"id": "p223", "n": "جزارة الأمين", "c": "سوبر ماركت وبقالة", "ad": "مول الحرية – معمار الأشراف، العبور الجديدة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/amin.webp", "ph": "01005956241", "tels": ["01113601911"], "m": "", "oh": "", "note": "لحمة بلدي طازة، وعندهم حواوشي جاهز سخن. — لحمة طازة وجودة مضمونة وحواوشي جزارة الأمين", "d": null, "ready": "ناقص", "seen": "2026-12-11", "lat": null, "lng": null}, {"id": "p226", "n": "أسماك الشلال", "c": "سوبر ماركت وبقالة", "ad": "حي المجد – سنتر ١١ – بجوار سوبر ماركت عباد الرحمن، العبور الجديدة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p226.webp", "ph": "01030437252", "tels": ["01155189655"], "m": "", "oh": "", "note": "عروض النهارده: ٢ كيلو ماكريل بـ٤٥٠ جنيه، كيلو ونص بلطي + نص كيلو جمبري بـ٥٥٠، كيلو ونص بلطي + كيلو كابوريا بـ٣٥٠. سمك وجمبري طازة.", "d": null, "ready": "ناقص", "seen": "2026-12-11", "lat": null, "lng": null}, {"id": "p224", "n": "بيوتي سنتر توتا", "c": "صالونات ومكوجي", "ad": "مول الحسن – حي الحرية (بجوار مول الحرية – الأشراف)، الدور الأول علوي، العبور الجديدة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p224.webp", "ph": "", "tels": [], "m": "", "oh": "", "note": "عناية بالبشرة والشعر، ديرما بن، لاشيز، باديكير، تنظيف وجه وحواجب، صبغات وتركيب شعر طبيعي. تيك توك: .tota.makeup.artist", "d": null, "ready": "ناقص", "seen": "", "lat": null, "lng": null}, {"id": "p225", "n": "صالون روميو", "c": "صالونات ومكوجي", "ad": "مول الحرية – معمار الأشراف، العبور الجديدة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p225.webp", "ph": "", "tels": [], "m": "", "oh": "", "note": "", "d": null, "ready": "ناقص", "seen": "", "lat": null, "lng": null}, {"id": "p230", "n": "معمل سلامتك للتحاليل الطبية", "c": "عيادات ومستشفيات", "ad": "فرع ١: مول الأشراف – حي الحرية · فرع ٢: مول الكرامة", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/salamtak2.webp", "ph": "01114333341", "tels": [], "m": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B9%D9%85%D9%84%20%D8%B3%D9%84%D8%A7%D9%85%D8%AA%D9%83%20%D9%84%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9", "oh": "", "note": "خصم ٥٠٪ على أي تحليل كل يوم جمعة · سحب عينات من المنزل ونتائج إلكترونية", "d": null, "ready": "ناقص", "seen": "2026-12-12", "lat": null, "lng": null}, {"id": "p231", "n": "أولاد سالم — الإضاءة الحديثة", "c": "محلات ولوازم", "ad": "", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/awlad-salem.webp", "ph": "", "tels": [], "m": "", "oh": "", "note": "نجف وأباجورات وإضاءة حديثة", "d": null, "ready": "ناقص", "seen": "2026-12-12", "lat": null, "lng": null}, {"id": "p232", "n": "كبدة ومخ الشرقاوي", "c": "مطاعم وكافيهات", "ad": "", "a": "", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/sharkawy.webp", "ph": "", "tels": [], "m": "", "oh": "", "note": "كبدة ومخ ومشويات", "d": null, "ready": "ناقص", "seen": "2026-12-12", "lat": null, "lng": null}, {"id": "p236", "n": "مخبز الهنا ٢", "c": "مخابز وحلواني", "ad": "البستان – جنب هايبر البستان، نفس سنتر البستان", "a": "البستان", "r": null, "rv": null, "img": "https://newobour.surge.sh/img/sq/p236.webp", "ph": "", "tels": [], "m": "", "oh": "", "note": "مخبز عيش بلدي وفينو — جنب هايبر البستان، نفس سنتر البستان", "d": null, "ready": "ناقص", "seen": "", "lat": null, "lng": null}]}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var P = D.places, C = D.cats;
+  var state = {cat: '', sort: 'top'};
+  var grid = document.getElementById('grid');
+  var strip = document.getElementById('strip');
+  var plTitle = document.getElementById('plTitle');
+  var plCount = document.getElementById('plCount');
+  var sheet = document.getElementById('sheet');
+  var panel = document.getElementById('panel');
+  var veil = document.getElementById('veil');
+
+  function ar(s){ return String(s).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function rateTxt(r){ return ar(Number(r).toFixed(1).replace('.', '٫')); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function art(s){ return ar(esc(s)); }
+
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+  var CATIMG = {};
+  C.forEach(function(c){ CATIMG[c.k] = c; });
+
+  /* ---- category strip ---- */
+  function renderStrip(){
+    var html = '<button class="chip all' + (state.cat === '' ? ' on' : '') + '" data-cat=""><span class="im">✦</span><b>الكل</b></button>';
+    C.forEach(function(c){
+      html += '<button class="chip' + (state.cat === c.k ? ' on' : '') + '" data-cat="' + esc(c.k) + '">' +
+        '<span class="im"><img src="' + esc(c.img) + '" alt="' + esc(c.n) + '" loading="lazy"></span><b>' + esc(c.n) + '</b></button>';
+    });
+    strip.innerHTML = html;
+  }
+  strip.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    state.cat = b.getAttribute('data-cat');
+    renderStrip(); renderGrid();
+    document.getElementById('places').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* ---- grid ---- */
+  function list(){
+    var out = P.filter(function(p){ return !state.cat || p.c === state.cat; });
+    if(state.sort === 'top'){
+      out.sort(function(a,b){
+        var ra = a.r == null ? -1 : a.r, rb = b.r == null ? -1 : b.r;
+        if((a.r != null) !== (b.r != null)) return a.r != null ? -1 : 1;
+        return (b.rv || 0) - (a.rv || 0);
+      });
+    }
+    return out;
+  }
+  function renderGrid(){
+    var arr = list();
+    var catName = state.cat && CATIMG[state.cat] ? CATIMG[state.cat].n : '';
+    plTitle.textContent = state.sort === 'near' ? 'الأقرب ليك' : (catName ? catName : 'أماكن العبور الجديدة');
+    plCount.textContent = ar(arr.length) + ' مكان';
+    if(!arr.length){ grid.innerHTML = '<div class="empty">لسه مفيش أماكن في القسم ده</div>'; return; }
+    var h = '';
+    arr.forEach(function(p, i){
+      var rt = p.r != null
+        ? '<div class="rate">' + STAR + '<span>' + rateTxt(p.r) + '</span><span class="cnt">(' + ar(p.rv || 0) + ')</span></div>'
+        : '<div class="rate"><span class="nor">لسه من غير تقييم</span></div>';
+      h += '<article class="card" data-i="' + i + '">' +
+        '<div class="ph"><img src="' + esc(p.img) + '" alt="' + esc(p.n) + '" loading="' + (i < 8 ? 'eager' : 'lazy') + '" decoding="async"></div>' +
+        '<h3>' + esc(p.n) + '</h3>' +
+        '<p class="ln">' + art(p.ad || 'العبور الجديدة') + '</p>' + rt + '</article>';
+    });
+    grid.innerHTML = h;
+    grid._arr = arr;
+  }
+  grid.addEventListener('click', function(e){
+    var c = e.target.closest('.card'); if(!c) return;
+    var p = grid._arr[+c.getAttribute('data-i')];
+    if(p) openSheet(p);
+  });
+
+  /* ---- sheet ---- */
+  function digits(s){ return String(s||'').replace(/[^0-9+]/g, ''); }
+  function openSheet(p){
+    var ph = digits(p.ph);
+    var wa = ph.replace(/^\+/, '').replace(/^0/, '20');
+    var rt = p.r != null
+      ? '<div class="rate">' + STAR + '<span>' + rateTxt(p.r) + '</span><span class="cnt">(' + ar(p.rv || 0) + ' تقييم)</span></div>'
+      : '';
+    var acts = '';
+    if(ph) acts += '<a class="primary" href="tel:' + esc(ph) + '"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>اتصل</a>';
+    if(ph) acts += '<a class="wa" href="https://wa.me/' + esc(wa) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1121 11.5z"/></svg>واتساب</a>';
+    if(p.m) acts += '<a href="' + esc(p.m) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>الخريطة</a>';
+    var oh = p.oh ? '<p class="note">' + art(p.oh.replace(/\n/g, ' · ')) + '</p>' : '';
+    var note = p.note ? '<p class="note">' + art(p.note) + '</p>' : '';
+    panel.innerHTML =
+      '<button class="x" id="xClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<img class="big" src="' + esc(p.img) + '" alt="' + esc(p.n) + '">' +
+      '<h3>' + esc(p.n) + '</h3>' +
+      '<span class="cat">' + esc(p.c) + '</span>' + rt +
+      '<p class="ad">' + art(p.ad || 'العبور الجديدة') + '</p>' + note + oh +
+      (acts ? '<div class="acts">' + acts + '</div>' : '');
+    sheet.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('xClose').addEventListener('click', closeSheet);
+  }
+  function closeSheet(){ sheet.classList.remove('open'); document.body.style.overflow = ''; }
+  veil.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
+
+  /* ---- nav sort ---- */
+  document.getElementById('navTop').addEventListener('click', function(){
+    state.sort = 'top'; state.cat = ''; renderStrip(); renderGrid();
+  });
+  document.getElementById('navNear').addEventListener('click', function(e){
+    if(!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la = pos.coords.latitude, lo = pos.coords.longitude;
+      function dd(p){
+        if(p.lat == null || p.lng == null) return 9e9;
+        var R = 6371000, f1 = la*Math.PI/180, f2 = p.lat*Math.PI/180;
+        var d1 = (p.lat-la)*Math.PI/180, d2 = (p.lng-lo)*Math.PI/180;
+        var a = Math.sin(d1/2)*Math.sin(d1/2) + Math.cos(f1)*Math.cos(f2)*Math.sin(d2/2)*Math.sin(d2/2);
+        return 2*R*Math.asin(Math.sqrt(a));
+      }
+      P.forEach(function(p){ p._dd = dd(p); });
+      P.sort(function(a,b){ return a._dd - b._dd; });
+      state.sort = 'near'; state.cat = ''; renderStrip(); renderGrid();
+    }, function(){}, {enableHighAccuracy:false, timeout:8000, maximumAge:60000});
+  });
+
+  renderStrip();
+  renderGrid();
+  function openFromHash(){
+    var m = /^#p\/(.+)$/.exec(location.hash || '');
+    if(m){
+      var id = decodeURIComponent(m[1]);
+      for(var i=0;i<P.length;i++){ if(P[i].id === id){ openSheet(P[i]); return; } }
+    }
+  }
+  window.addEventListener('hashchange', function(){ if(!sheet.classList.contains('open')) openFromHash(); });
+  openFromHash();
+  if(location.search.indexOf('shot') > -1){ [].forEach.call(document.images, function(im){ im.loading = 'eager'; }); }
+})();
+</script>
 </body>
 </html>
