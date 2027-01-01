@@ -1,5 +1,5 @@
 (function(){
-const D=window.DATA, P=D.places, CATS=D.cats, CNT=D.counts, TAX=window.TAX||[];
+const D=window.DATA, P=D.places, CATS=D.cats, CNT=D.counts;
 const AREAS=[
  {k:'الحي 16',t:'الحي 16',s:'البستان والروضة',m:['البستان','الروضة','الحي 16']},
  {k:'الحي 15',t:'الحي 15',s:'الصفا والمروة والندى والنور',m:['الصفا','المروة','الندى','النور','الحي 15']},
@@ -13,14 +13,7 @@ const AREAS=[
  {k:'الياقوت',t:'الياقوت',s:'',m:['الياقوت']},
  {k:'الشباب',t:'الشباب',s:'',m:['الشباب']},
  {k:'العبور الجديدة',t:'العبور الجديدة',s:'',m:['العبور الجديدة']},
- {k:'العبور',t:'العبور',s:'الأحياء والمنطقة الصناعية',m:['العبور','الحي الأول','الحي الثاني','الحي الثالث','المنطقة الصناعية']},
- {k:'الفيروز',t:'الفيروز',s:'',m:['الفيروز']},
- {k:'اللؤلؤ',t:'اللؤلؤ',s:'',m:['اللؤلؤ']},
- {k:'خط 10',t:'خط 10',s:'',m:['خط 10','خط عشرة','شارع 10']},
- {k:'٢٦٠٠ فدان',t:'٢٦٠٠ فدان',s:'',m:['2600 فدان','٢٦٠٠ فدان']},
- {k:'خط 5 شمال',t:'خط 5 شمال',s:'',m:['خط 5 شمال','خط 5 - شمال']},
- {k:'الأتحاد',t:'الأتحاد',s:'',m:['الأتحاد','الاتحاد']},
- {k:'الإسكان العائلي',t:'الإسكان العائلي',s:'',m:['الإسكان العائلي','الاسكان العائلي']}
+ {k:'العبور',t:'العبور',s:'الأحياء والمنطقة الصناعية',m:['العبور','الحي الأول','الحي الثاني','الحي الثالث','المنطقة الصناعية']}
 ];
 function groupOf(p){for(const a of AREAS){if(a.m.indexOf(p.a)>=0) return a.k;} return p.a;}
 const AC={}; AREAS.forEach(a=>AC[a.k]=0); P.forEach(p=>{const g=groupOf(p); AC[g]=(AC[g]||0)+1;});
@@ -39,7 +32,7 @@ function baseURL(){return location.pathname+location.search;}
 const storeSaved=()=>localStorage.setItem('ob_saved',JSON.stringify([...saved]));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dist=d=> d==null?'':(d<1000? d+' م' : (d/1000).toFixed(1)+' كم');
-const icat=k=>'img/cat/'+k+'.webp?v=7';
+const icat=k=>'img/cat/'+(ICON[k]||'market')+'.webp';
 /* مكان من غير صورة حقيقية: بنعرض أيقونة القسم صغيرة جانب الاسم، مش صورة كبيرة مكبّرة */
 const CATPIC=/^img\/cat\//;
 /* صور مش بتاعة المكان: أوضة نوم على مستشفى التعافي، وصورة سيتي ماركت الظهير نفسها مكررة على المجد */
@@ -192,32 +185,11 @@ function railHTML(){
     h+='<button class="chip '+(state.area===a.k?'on':'')+(n?'':' ghost')+'" data-area="'+esc(a.k)+'">'+esc(a.t)+(a.s?' <span class="sub">'+esc(a.s)+'</span>':'')+' <b>'+(n||'لسه')+'</b></button>';});
   return h;
 }
-const MAINICON={market:'market',food:'restaurants',cafe:'coffee',fresh:'veg',medical:'pharmacy',maintenance:'workshops',cars:'fuel',education:'school',beauty:'barber',home:'home',transport:'transport',sports:'gym'};
-const MAINSVG={electronics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>',shopping:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 016 0"/></svg>'};
-function mainTile(m){
-  const ic=MAINICON[m.k];
-  if(ic) return '<img src="'+icat(ICON[ic]||ic)+'" alt="">';
-  return MAINSVG[m.k]||'';
-}
 function catsHTML(){
   return CATS.map(c=>{const n=CNT[c[0]]||0;
     return '<a class="cat '+(n?'':'empty')+'" href="#/c/'+c[0]+'">'
       +(n?'':'<span class="badge">ابعت</span>')
       +'<img src="'+icat(c[0])+'" alt="'+esc(c[1])+'"><b>'+esc(c[1])+'</b><i>'+(n?n+' مكان':'فاضي')+'</i></a>';}).join('');
-}
-function viewTree(){
-  const m=TAX.find(x=>x.k===state.tree);
-  if(!m) return '<div class="empty-box"><h3>القسم مش موجود</h3><a class="btn" href="#/">رجوع للرئيسية</a></div>';
-  const ic=MAINICON[m.k];
-  let h='<section class="cathead">'+(ic?'<img src="'+icat(ICON[ic]||ic)+'" alt="">':'')+'<div><h1>'+esc(m.n)+'</h1><p>'+m.subs.length+' قسم فرعي · '+m.c+' مكان</p></div></section>';
-  m.subs.forEach(s=>{
-    const list=s.p.length?sortList(P.filter(p=>s.p.indexOf(p.id)>-1)):[];
-    h+='<section class="tsub"><div class="tsub-h"><h3>'+esc(s.n)+'</h3><span>'+(list.length?list.length+' مكان':'لسه')+'</span></div>'
-      +(list.length?'<div class="plist">'+list.map(prow).join('')+'</div>'
-        :'<p class="tsub-e">لسه بنجمع '+esc(s.n)+'. لو تعرف حد كويس ابعتلنا اسمه ورقمه.</p>')
-      +'</section>';
-  });
-  return h;
 }
 function heroHTML(){
   return '<section class="hero"><div class="hero-in"><div class="hero-txt">'
@@ -244,15 +216,13 @@ function viewHome(){
   const near=all.filter(p=>p.d>0).sort((a,b)=>a.d-b.d).slice(0,10);
   const fresh=all.filter(isNew).slice(0,10);
   const top=all.filter(p=>p.r&&parseFloat(p.r)>=4.4).sort((a,b)=>parseFloat(b.r)-parseFloat(a.r)).slice(0,10);
-  let h='';
+  let h=heroHTML();
   if(state.area&&!all.length){
     h+='<div class="empty-box" style="margin-top:14px"><h3>مفيش أماكن في '+esc(areaShort(state.area))+' لسه</h3>'
       +'<p>الدليل فيه '+P.length+' مكان في العبور، بس مفيش ولا واحد مسجّل في '+esc(areaShort(state.area))+' لحد دلوقتي. اختار منطقة تانية من الشريط فوق، أو شوف كل العبور.</p>'
       +'<button class="btn" data-area="">شوف كل العبور</button></div>';
   }
-  /* [معلّق بأمر أحمد - كارت «عندك شكوى؟» - الكود والبيانات زي ما هي، مش ممسوحة. للرجوع: شيل علامات التعليق من السطرين دول]
   h+='<a class="cmpb" href="complaint.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v5M12 17.5v.1"/><path d="M10.3 4.2L2.9 17.1A2 2 0 004.6 20h14.8a2 2 0 001.7-2.9L13.7 4.2a2 2 0 00-3.4 0z"/></svg></span><span class="t"><b>عندك شكوى؟</b><i>اختار النوع والمكان، والشكوى تتبعت واتساب لجهاز مدينة العبور الجديدة</i></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>';
-  */
   h+='<section class="sec"><div class="sec-h"><h2>الأقسام</h2><span>'+CATS.length+' قسم</span></div><div class="cats">'+catsHTML()+'</div></section>';
   h+=rowHTML('الأقرب ليك','مرتب بالأقرب من البستان',near,'#/c/all');
   h+=rowHTML('جديد في المدينة','اتضاف الشهر ده',fresh,'#/c/all');
@@ -421,12 +391,9 @@ function render(){
   $('#rail').innerHTML=railHTML();
   const fb=$('#fbar');
   if(fb){ const fh=filterBarHTML(); fb.innerHTML=fh; fb.hidden=!fh; }
-  const tb=$('#topbanner');
-  if(tb) tb.innerHTML = state.view==='home' ? '<div class="hban"><img src="img/banner-top.jpg" alt="دكاكنة العبور — كل محلات وخدمات العبور بين إيديك"></div>' : '';
   const app=$('#app');
   if(state.view==='home') app.innerHTML=viewHome();
   else if(state.view==='cat') app.innerHTML=viewCat();
-  else if(state.view==='tree'){ app.innerHTML=viewTree(); }
   else if(state.view==='search'){ app.innerHTML=viewSearch(); fillSearch(); }
   else if(state.view==='saved') app.innerHTML=viewSaved();
   const tn=[['#/','الرئيسية'],['#/c/all','كل الأماكن'],['#/saved','المحفوظات']];
@@ -485,8 +452,7 @@ function route(){
     openSheet(id,{silent:true});
     return;
   }
-  if(h.indexOf('#/t/')===0){ state.view='tree'; state.tree=h.slice(4); state.q=''; }
-  else if(h.indexOf('#/c/')===0){ state.view='cat'; state.cat=h.slice(4); state.q=''; }
+  if(h.indexOf('#/c/')===0){ state.view='cat'; state.cat=h.slice(4); state.q=''; }
   else if(h.indexOf('#/saved')===0){ state.view='saved'; }
   else if(h.indexOf('#/search')===0){ state.view='search'; }
   else { state.view='home'; state.cat=null; }

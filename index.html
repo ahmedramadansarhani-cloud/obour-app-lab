@@ -21,9 +21,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="العبور أونلاين">
 <meta name="application-name" content="العبور أونلاين">
-<link rel="stylesheet" href="app.css?v=20261230x">
+<link rel="stylesheet" href="app.css?v=20270101c">
 <link rel="stylesheet" href="page.css?v=20261228b">
-<link rel="stylesheet" href="override.css?v=20270101b">
 </head>
 <body>
 <header class="topbar">
@@ -33,9 +32,12 @@
       <span class="bt"><b>العبور أونلاين</b><i>أكبر مكان بيجمع العبور كلها</i></span>
     </a>
     <nav class="topnav" id="topnav"></nav>
+    <div class="acts">
+      <button class="icon-btn" id="btnSearch" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="btnSaved" aria-label="المحفوظات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0112 7a4 4 0 017 3.5C19 15.5 12 20 12 20z"/></svg></button>
+    </div>
   </div>
-  <!-- [معلّق بأمر أحمد - شريط الطوارئ - الكود والأرقام والروابط والنصوص زي ما هي، مش ممسوحة. للرجوع: شيل علامات التعليق]
-<div class="emgbar"><div class="emgrow">
+  <div class="emgbar"><div class="emgrow">
     <span class="emglbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v5M12 17.5v.1"/><path d="M10.3 4.2L2.9 17.1A2 2 0 004.6 20h14.8a2 2 0 001.7-2.9L13.7 4.2a2 2 0 00-3.4 0z"/></svg>طوارئ</span>
     <a class="ec" href="tel:122" aria-label="اتصال بشرطة 122"><b>122</b><span>شرطة</span></a>
     <a class="ec" href="tel:123" aria-label="اتصال بإسعاف 123"><b>123</b><span>إسعاف</span></a>
@@ -45,16 +47,11 @@
     <a class="ec" href="tel:129" aria-label="اتصال بغاز 129"><b>129</b><span>غاز</span></a>
     <a class="ec" href="tel:0244820902" aria-label="اتصال بجهاز المدينة 0244820902"><b>0244820902</b><span>جهاز المدينة</span></a>
   </div></div>
-  -->
-</header>
-
-<main>
-  <div class="hsearch"><div class="wrap"><button type="button" class="hsearch-f" data-go="#/search" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="ph">بتدور على إيه؟</span></button></div></div>
-  <div id="topbanner"></div>
   <div class="arearail"><div class="rail" id="rail"></div></div>
   <div class="filterbar" id="fbar" hidden></div>
-  <div class="wrap" id="app"></div>
-</main>
+</header>
+
+<main><div class="wrap" id="app"></div></main>
 
 <footer class="seo-cats">
   <div class="wrap">
@@ -65,7 +62,7 @@
 </footer>
 <nav class="bottomnav"><div class="inner" id="bnav"></div></nav>
 <div class="sheet" id="sheet"><div class="veil"></div><div class="panel" id="panel"></div></div>
-<script src="data.js?v=20261230a"></script>
-<script src="app.js?v=20270101b"></script>
+<script src="data.js?v=20270101c"></script>
+<script src="app.js?v=20270101c"></script>
 </body>
 </html>

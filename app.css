@@ -3,7 +3,7 @@
 :root{
   --o:#ff4d19; --o2:#ff7a4d; --o-soft:#fff1eb; --o-line:#ffd9cb;
   --ink:#0c0c0c; --ink2:#5f5f63; --ink3:#8e8e93;
-  --line:#ececec; --bg:#ffffff; --card:#fff;
+  --line:#ececec; --bg:#f6f6f7; --card:#fff;
   --gold:#f2a93b;
   --r:20px; --sh:0 1px 2px rgba(12,12,12,.04), 0 8px 24px rgba(12,12,12,.06);
   --sh2:0 2px 6px rgba(12,12,12,.06), 0 18px 40px rgba(12,12,12,.10);
@@ -34,9 +34,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
   background:linear-gradient(160deg,#ff6a3d,#ff4d19 55%,#e63c0c);
   box-shadow:0 4px 10px rgba(255,77,25,.32), inset 0 1px 0 rgba(255,255,255,.45);
   color:#fff;font-weight:800;font-size:19px;padding-bottom:3px}
-img.mark{width:auto;height:38px;max-width:190px;object-fit:contain;background:none;padding:0;display:block;border-radius:0;box-shadow:none}
-.brand .bt b{display:none}
-@media (max-width:560px){img.mark{height:32px;max-width:150px}.brand .bt{display:none}}
+img.mark{object-fit:cover;background:#fff;padding:0;display:block}
 .bt{display:flex;flex-direction:column;line-height:1.15}
 .bt b{font-size:16px;font-weight:800;letter-spacing:-.3px}
 .bt i{font-style:normal;font-size:10.5px;color:var(--ink3);font-weight:600;letter-spacing:.2px}
@@ -327,21 +325,3 @@ img.fit{object-fit:contain !important;background:#f7f7f8}
   border-radius:16px;padding:12px 14px;color:var(--ink);font-size:14px;font-weight:800}
 .nonum svg{width:19px;height:19px;stroke-width:2;color:var(--o);flex:0 0 auto}
 .nonum span{line-height:1.35}
-
-/* اللوجو على خلفية الصفحة مباشرة: من غير أي بوكس ولا ظل ولا إطار */
-img.mark,img.mark.fit{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}
-
-/* أزرار الهيدر: قلب ممتلئ بتدرج + عدسة رفيعة */
-.acts{gap:10px}
-#btnSaved,#btnSearch{width:44px;height:44px;min-width:44px;min-height:44px;background:#fff;
-  border:1px solid rgba(16,24,40,.045);display:grid;place-items:center;padding:0;
-  box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 20px -10px rgba(16,24,40,.18)}
-#btnSaved{border-radius:14px}
-#btnSearch{border-radius:50%;color:#8E8E93}
-#btnSaved svg{width:20px;height:20px;display:block}
-#btnSearch svg{width:19px;height:19px;stroke-width:1.8;display:block}
-
-/* بانر أول الصفحة: بعرض الشاشة كامل، والارتفاع من نسبة الصورة */
-#topbanner{width:100%}
-.hban img{display:block;width:100%;height:auto}
-.hsearchbox{padding:0 0 2px}
