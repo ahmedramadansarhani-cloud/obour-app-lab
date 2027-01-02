@@ -180,6 +180,22 @@ html,body{overflow-x:hidden;max-width:100%}
 .pzC:nth-of-type(4){left:41.4%}
 .pzC:nth-of-type(5){left:58%}
 .pzC:nth-of-type(6){left:74.6%}
+#scroll .cards{display:none!important}
+#scroll{display:flex;flex-direction:column}
+#scroll .panel{flex:1 0 auto;margin-bottom:0;padding-bottom:calc(26*var(--s))}
+#scroll .hero.poster{flex:none}
+#scroll .srch,#scroll .stats{flex:none}
+#scroll .chips{display:flex!important;flex-direction:row!important;gap:calc(8*var(--s));
+ overflow-x:auto;align-items:center;padding:calc(2*var(--s)) calc(16*var(--s)) calc(4*var(--s))!important;
+ margin-top:calc(12*var(--s))!important}
+#scroll .chips .crow{display:contents}
+#scroll .chips .chip{font-size:calc(12.6*var(--s));padding:calc(8*var(--s)) calc(14*var(--s));
+ border-radius:calc(14*var(--s));border:1.4px solid #e4e1dc;font-weight:700}
+#scroll .chips .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+#scroll .chips .chip{display:inline-flex!important;align-items:center;justify-content:center;
+ line-height:1.05!important;min-height:calc(34*var(--s))}
+#scroll .chips{padding-inline:calc(14*var(--s))!important;scrollbar-width:none}
+#scroll .chips::-webkit-scrollbar{display:none}
 </style></head><body>
 <div id="app">
  <header class="hd">
